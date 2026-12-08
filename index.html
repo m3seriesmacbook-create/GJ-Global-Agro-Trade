@@ -998,3 +998,1078 @@
               GJ Global Agro Trade does not sell, rent, or monetize counterparty commercial data to third-party marketing agencies. Records are retained strictly for statutory audit compliance.
             </p>
           </div>
+
+          <!-- B2B Terms & Conditions -->
+          <div class="bg-white rounded-2xl p-6 border border-slate-200 shadow-sm space-y-3">
+            <div class="w-10 h-10 rounded-xl bg-gold-100 text-gold-700 flex items-center justify-center">
+              <i class="fa-solid fa-file-contract"></i>
+            </div>
+            <h3 class="font-bold text-lg text-forest-900">B2B Trade Terms &amp; Conditions</h3>
+            <ul class="text-xs text-slate-600 space-y-2 leading-relaxed list-disc pl-4">
+              <li>All quotations are subject to moisture tolerance, grade confirmation, and lot availability at our Etah District Material Factory.</li>
+              <li>Dispatch occurs strictly against valid GST tax invoice and e-Way Bill in the name of the verified buyer entity.</li>
+              <li>Disputes, if any, are subject to the exclusive jurisdiction of courts in Etah / Uttar Pradesh, India.</li>
+            </ul>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- =================================================================== -->
+    <!-- VIEW 6: B2B ENQUIRY, DEALER/RETAILER KYC & STATUS TRACKER           -->
+    <!-- =================================================================== -->
+    <section id="view-enquiry" class="page-view hidden py-12 sm:py-16">
+      <div class="max-w-7xl mx-auto px-4 sm:px-6 space-y-10">
+        <div class="border-b border-slate-200 pb-6">
+          <span class="text-xs font-bold uppercase tracking-widest text-gold-600">B2B Onboarding &amp; Trade Desk</span>
+          <h1 class="font-corporate text-2xl sm:text-4xl font-bold text-forest-800 mt-1">B2B Enquiry, Supplier &amp; Dealer Verification Portal</h1>
+          <p class="text-sm text-slate-600 mt-2 max-w-3xl">
+            Submit bulk purchase enquiries, register as a raw leaf supplier from Etah/Farrukhabad/Awadh, or complete Dealer/Retailer KYC document verification.
+          </p>
+        </div>
+
+        <div class="grid lg:grid-cols-12 gap-8">
+          <!-- Left 8 Cols: Multi-Tab B2B Forms -->
+          <div class="lg:col-span-8 bg-white rounded-2xl border border-slate-200 shadow-sm overflow-hidden">
+            <!-- Form Mode Switcher Tabs -->
+            <div class="grid grid-cols-3 bg-slate-100 border-b border-slate-200 text-xs sm:text-sm font-bold">
+              <button onclick="switchEnquiryTab('buyer')" id="tab-buyer" class="enq-tab py-4 px-3 text-center bg-white text-forest-800 border-b-2 border-forest-800 cursor-pointer">
+                <i class="fa-solid fa-industry mr-1.5"></i>Wholesale / Buyer Enquiry
+              </button>
+              <button onclick="switchEnquiryTab('supplier')" id="tab-supplier" class="enq-tab py-4 px-3 text-center text-slate-600 hover:text-forest-800 cursor-pointer">
+                <i class="fa-solid fa-wheat-awn mr-1.5"></i>Raw Leaf Supplier
+              </button>
+              <button onclick="switchEnquiryTab('dealer')" id="tab-dealer" class="enq-tab py-4 px-3 text-center text-slate-600 hover:text-forest-800 cursor-pointer">
+                <i class="fa-solid fa-id-card-clip mr-1.5"></i>Dealer / Retailer KYC
+              </button>
+            </div>
+
+            <!-- Form 1: B2B Wholesale / Manufacturer Buyer Enquiry -->
+            <form id="form-buyer" onsubmit="handleB2BSubmit(event, 'Wholesale / Manufacturer Buyer')" class="enq-form p-6 sm:p-8 space-y-5">
+              <div class="flex items-center justify-between">
+                <h3 class="text-lg font-bold text-forest-900">B2B Raw Material Purchase Enquiry</h3>
+                <span class="text-xs bg-forest-50 text-forest-800 font-semibold px-3 py-1 rounded-full">For Cigarette, Khaini &amp; Bidi Units</span>
+              </div>
+              <div class="grid sm:grid-cols-2 gap-4">
+                <div>
+                  <label class="block text-xs font-semibold text-slate-700 mb-1">Company / Manufacturing Unit Name *</label>
+                  <input type="text" name="companyName" required placeholder="e.g., ABC Tobacco Industries Pvt Ltd" class="w-full rounded-xl border border-slate-300 px-3.5 py-2.5 text-sm focus:border-forest-700 focus:outline-none" />
+                </div>
+                <div>
+                  <label class="block text-xs font-semibold text-slate-700 mb-1">Authorized Contact Person *</label>
+                  <input type="text" name="contactPerson" required placeholder="Full Name & Designation" class="w-full rounded-xl border border-slate-300 px-3.5 py-2.5 text-sm focus:border-forest-700 focus:outline-none" />
+                </div>
+                <div>
+                  <label class="block text-xs font-semibold text-slate-700 mb-1">Mobile / Direct Phone *</label>
+                  <input type="tel" name="phone" required placeholder="+91 XXXXXXXXXX" class="w-full rounded-xl border border-slate-300 px-3.5 py-2.5 text-sm focus:border-forest-700 focus:outline-none" />
+                </div>
+                <div>
+                  <label class="block text-xs font-semibold text-slate-700 mb-1">Business Email *</label>
+                  <input type="email" name="email" required placeholder="procurement@company.com" class="w-full rounded-xl border border-slate-300 px-3.5 py-2.5 text-sm focus:border-forest-700 focus:outline-none" />
+                </div>
+                <div>
+                  <label class="block text-xs font-semibold text-slate-700 mb-1">Company GSTIN *</label>
+                  <input type="text" name="gstin" required placeholder="15-Digit GSTIN" class="w-full rounded-xl border border-slate-300 px-3.5 py-2.5 text-sm font-mono uppercase focus:border-forest-700 focus:outline-none" />
+                </div>
+                <div>
+                  <label class="block text-xs font-semibold text-slate-700 mb-1">Raw Material Grade / Vertical *</label>
+                  <select id="buyerMaterialSelect" name="materialGrade" class="w-full rounded-xl border border-slate-300 px-3.5 py-2.5 text-sm focus:border-forest-700 focus:outline-none bg-white">
+                    <option value="Red / Virginia Cured Leaf Bundles (Cigarette Supply)">Red / Virginia Cured Leaf Bundles (Cigarette Supply)</option>
+                    <option value="Processed Khaini Patti & Cut Flakes">Processed Khaini Patti &amp; Cut Flakes (Khaini Mfg)</option>
+                    <option value="Graded Bidi Patti (Bidi Manufacturing Supply)">Graded Bidi Patti (Bidi Mfg)</option>
+                    <option value="Sun & Air-Cured Whole Leaf Bundles">Sun &amp; Air-Cured Whole Leaf Bundles</option>
+                    <option value="Threshed Raw Tobacco Lamina">Threshed Raw Tobacco Lamina</option>
+                    <option value="Fine Tobacco Dust & Stem Powder">Fine Tobacco Dust &amp; Stem Powder</option>
+                  </select>
+                </div>
+                <div>
+                  <label class="block text-xs font-semibold text-slate-700 mb-1">Estimated Monthly Requirement (Quintals / Tons) *</label>
+                  <input type="text" name="quantity" required placeholder="e.g., 200 Quintals / 20 Metric Tons" class="w-full rounded-xl border border-slate-300 px-3.5 py-2.5 text-sm focus:border-forest-700 focus:outline-none" />
+                </div>
+                <div>
+                  <label class="block text-xs font-semibold text-slate-700 mb-1">Delivery State / Export Destination *</label>
+                  <input type="text" name="location" required placeholder="e.g., Uttar Pradesh / Gujarat / Export" class="w-full rounded-xl border border-slate-300 px-3.5 py-2.5 text-sm focus:border-forest-700 focus:outline-none" />
+                </div>
+              </div>
+              <div>
+                <label class="block text-xs font-semibold text-slate-700 mb-1">Technical Grade &amp; Moisture Specifications</label>
+                <textarea name="notes" rows="3" placeholder="Specify preferred leaf origin (Etah/Farrukhabad/Awadh), mesh size, moisture %, or bale packaging..." class="w-full rounded-xl border border-slate-300 px-3.5 py-2.5 text-sm focus:border-forest-700 focus:outline-none"></textarea>
+              </div>
+              <div class="flex items-start gap-2 text-xs text-slate-600">
+                <input type="checkbox" required class="mt-0.5 rounded text-forest-800" />
+                <span>I confirm our organization is a licensed B2B entity (18+ authorized representative) compliant with COTPA 2003 and GST regulations.</span>
+              </div>
+              <button type="submit" class="w-full sm:w-auto bg-forest-800 hover:bg-forest-700 text-white font-bold px-8 py-3.5 rounded-xl shadow-md transition cursor-pointer">
+                Submit B2B Purchase Enquiry
+              </button>
+            </form>
+
+            <!-- Form 2: Farmer / Raw Tobacco Leaf Supplier Registration -->
+            <form id="form-supplier" onsubmit="handleB2BSubmit(event, 'Raw Tobacco Leaf Supplier')" class="enq-form hidden p-6 sm:p-8 space-y-5">
+              <div class="flex items-center justify-between">
+                <h3 class="text-lg font-bold text-forest-900">Raw Leaf Supplier &amp; Grower Onboarding</h3>
+                <span class="text-xs bg-gold-100 text-gold-700 font-semibold px-3 py-1 rounded-full">Etah • Farrukhabad • Awadh</span>
+              </div>
+              <div class="grid sm:grid-cols-2 gap-4">
+                <div>
+                  <label class="block text-xs font-semibold text-slate-700 mb-1">Supplier / Grower / Mandi Firm Name *</label>
+                  <input type="text" name="companyName" required placeholder="Grower or Aggregator Name" class="w-full rounded-xl border border-slate-300 px-3.5 py-2.5 text-sm focus:border-forest-700 focus:outline-none" />
+                </div>
+                <div>
+                  <label class="block text-xs font-semibold text-slate-700 mb-1">Primary Contact Person *</label>
+                  <input type="text" name="contactPerson" required placeholder="Full Name" class="w-full rounded-xl border border-slate-300 px-3.5 py-2.5 text-sm focus:border-forest-700 focus:outline-none" />
+                </div>
+                <div>
+                  <label class="block text-xs font-semibold text-slate-700 mb-1">Mobile Number *</label>
+                  <input type="tel" name="phone" required placeholder="+91 XXXXXXXXXX" class="w-full rounded-xl border border-slate-300 px-3.5 py-2.5 text-sm focus:border-forest-700 focus:outline-none" />
+                </div>
+                <div>
+                  <label class="block text-xs font-semibold text-slate-700 mb-1">Procurement Belt / District *</label>
+                  <select name="location" class="w-full rounded-xl border border-slate-300 px-3.5 py-2.5 text-sm focus:border-forest-700 focus:outline-none bg-white">
+                    <option value="Etah District, UP">Etah District, Uttar Pradesh</option>
+                    <option value="Farrukhabad District, UP">Farrukhabad District, Uttar Pradesh</option>
+                    <option value="Awadh Region, UP">Awadh Region (Barabanki/Ayodhya/Sitapur), UP</option>
+                    <option value="Other Permitted Region">Other Permitted Tobacco Growing Region</option>
+                  </select>
+                </div>
+                <div>
+                  <label class="block text-xs font-semibold text-slate-700 mb-1">Crop Variety / Raw Leaf Type *</label>
+                  <input type="text" name="materialGrade" required placeholder="e.g., Kampila Leaf / Virginia Cured / Desi Patti" class="w-full rounded-xl border border-slate-300 px-3.5 py-2.5 text-sm focus:border-forest-700 focus:outline-none" />
+                </div>
+                <div>
+                  <label class="block text-xs font-semibold text-slate-700 mb-1">Available Stock Quantity (Quintals) *</label>
+                  <input type="text" name="quantity" required placeholder="e.g., 150 Quintals ready for factory delivery" class="w-full rounded-xl border border-slate-300 px-3.5 py-2.5 text-sm focus:border-forest-700 focus:outline-none" />
+                </div>
+              </div>
+              <div>
+                <label class="block text-xs font-semibold text-slate-700 mb-1">Curing Method &amp; Village / Mandi Details</label>
+                <textarea name="notes" rows="3" placeholder="Mention sun-cured / flue-cured status, harvest month, and village/tehsil..." class="w-full rounded-xl border border-slate-300 px-3.5 py-2.5 text-sm focus:border-forest-700 focus:outline-none"></textarea>
+              </div>
+              <button type="submit" class="w-full sm:w-auto bg-forest-800 hover:bg-forest-700 text-white font-bold px-8 py-3.5 rounded-xl shadow-md transition cursor-pointer">
+                Register Raw Material Lot for Factory Purchase
+              </button>
+            </form>
+
+            <!-- Form 3: Dealer & Authorized Retailer KYC Verification -->
+            <form id="form-dealer" onsubmit="handleB2BSubmit(event, 'Dealer & Retailer KYC Verification')" class="enq-form hidden p-6 sm:p-8 space-y-5">
+              <div class="flex items-center justify-between">
+                <h3 class="text-lg font-bold text-forest-900">Wholesale Dealer &amp; Retailer KYC Verification</h3>
+                <span class="text-xs bg-emerald-50 text-emerald-700 font-semibold px-3 py-1 rounded-full">Mandatory Compliance Check</span>
+              </div>
+              <div class="grid sm:grid-cols-2 gap-4">
+                <div>
+                  <label class="block text-xs font-semibold text-slate-700 mb-1">Registered Firm / Trade Name *</label>
+                  <input type="text" name="companyName" required placeholder="As per GST Certificate" class="w-full rounded-xl border border-slate-300 px-3.5 py-2.5 text-sm focus:border-forest-700 focus:outline-none" />
+                </div>
+                <div>
+                  <label class="block text-xs font-semibold text-slate-700 mb-1">Proprietor / Director Name *</label>
+                  <input type="text" name="contactPerson" required placeholder="Full Legal Name" class="w-full rounded-xl border border-slate-300 px-3.5 py-2.5 text-sm focus:border-forest-700 focus:outline-none" />
+                </div>
+                <div>
+                  <label class="block text-xs font-semibold text-slate-700 mb-1">GSTIN Number *</label>
+                  <input type="text" name="gstin" required placeholder="15-Character GSTIN" class="w-full rounded-xl border border-slate-300 px-3.5 py-2.5 text-sm font-mono uppercase focus:border-forest-700 focus:outline-none" />
+                </div>
+                <div>
+                  <label class="block text-xs font-semibold text-slate-700 mb-1">PAN Number *</label>
+                  <input type="text" name="pan" required placeholder="10-Character PAN" class="w-full rounded-xl border border-slate-300 px-3.5 py-2.5 text-sm font-mono uppercase focus:border-forest-700 focus:outline-none" />
+                </div>
+                <div>
+                  <label class="block text-xs font-semibold text-slate-700 mb-1">Trade License / Tobacco Board Reg. No. *</label>
+                  <input type="text" name="materialGrade" required placeholder="Municipal / State / Tobacco Board License No." class="w-full rounded-xl border border-slate-300 px-3.5 py-2.5 text-sm focus:border-forest-700 focus:outline-none" />
+                </div>
+                <div>
+                  <label class="block text-xs font-semibold text-slate-700 mb-1">Contact Mobile *</label>
+                  <input type="tel" name="phone" required placeholder="+91 XXXXXXXXXX" class="w-full rounded-xl border border-slate-300 px-3.5 py-2.5 text-sm focus:border-forest-700 focus:outline-none" />
+                </div>
+                <div class="sm:col-span-2">
+                  <label class="block text-xs font-semibold text-slate-700 mb-1">Upload KYC Documents (GST Certificate / Trade License PDF or JPG)</label>
+                  <div class="border-2 border-dashed border-slate-300 rounded-xl p-4 bg-slate-50 text-center">
+                    <input type="file" id="kycFileInput" accept=".pdf,.jpg,.jpeg,.png" class="text-xs text-slate-600 file:mr-4 file:py-2 file:px-4 file:rounded-lg file:border-0 file:text-xs file:font-bold file:bg-forest-800 file:text-white hover:file:bg-forest-700 cursor-pointer" />
+                    <p class="text-[11px] text-slate-500 mt-1.5">Accepted formats: PDF, JPG, PNG (Max 5MB). Automatically queued in Admin Document Verification.</p>
+                  </div>
+                </div>
+              </div>
+              <button type="submit" class="w-full sm:w-auto bg-forest-800 hover:bg-forest-700 text-white font-bold px-8 py-3.5 rounded-xl shadow-md transition cursor-pointer">
+                Submit KYC Documents for Approval
+              </button>
+            </form>
+          </div>
+
+          <!-- Right 4 Cols: Live Inquiry Status Tracker & Direct Desk -->
+          <div class="lg:col-span-4 space-y-6">
+            <!-- Live Tracker Card -->
+            <div class="bg-forest-900 text-white rounded-2xl p-6 border border-gold-500/40 shadow-md space-y-4">
+              <div class="flex items-center gap-2 text-gold-400">
+                <i class="fa-solid fa-magnifying-glass-chart text-lg"></i>
+                <h3 class="font-corporate text-lg font-bold">Track Enquiry / KYC Status</h3>
+              </div>
+              <p class="text-xs text-slate-300 leading-relaxed">
+                Enter your B2B Reference ID (e.g., <code class="text-gold-300">GJ-2026-101</code> or <code class="text-gold-300">GJ-2026-102</code>) to check live verification and dispatch status.
+              </p>
+              <div class="flex gap-2">
+                <input type="text" id="trackIdInput" placeholder="Enter Ref ID (GJ-2026-...)" class="flex-1 bg-white/10 border border-white/20 rounded-xl px-3.5 py-2.5 text-sm text-white placeholder:text-slate-400 font-mono uppercase focus:outline-none focus:border-gold-400" />
+                <button onclick="trackEnquiryStatus()" class="bg-gold-500 hover:bg-gold-400 text-forest-900 font-bold px-4 py-2.5 rounded-xl text-xs transition cursor-pointer">
+                  Track
+                </button>
+              </div>
+              <div id="trackResultBox" class="hidden bg-white/10 rounded-xl p-4 border border-gold-400/30 text-xs space-y-1.5">
+                <!-- Populated dynamically -->
+              </div>
+            </div>
+
+            <!-- Direct Office & Warehouse Card -->
+            <div class="bg-white rounded-2xl p-6 border border-slate-200 shadow-sm space-y-4">
+              <h3 class="font-bold text-forest-900 text-base border-b border-slate-100 pb-3">
+                <i class="fa-solid fa-building text-gold-600 mr-2"></i>Corporate &amp; Factory Contacts
+              </h3>
+              <div class="space-y-3 text-xs text-slate-700">
+                <div>
+                  <span class="text-slate-400 block">Primary Factory &amp; Central Warehouse</span>
+                  <strong class="text-forest-900 dyn-address">Etah District Material Factory &amp; Agro Warehouse, Etah, Uttar Pradesh - 207001</strong>
+                </div>
+                <div>
+                  <span class="text-slate-400 block">Founder (Jugal Kishor)</span>
+                  <a href="tel:+918890046180" class="font-bold text-forest-800 hover:underline">+91 8890046180</a>
+                </div>
+                <div>
+                  <span class="text-slate-400 block">Director (Gagandeep Kaur)</span>
+                  <a href="tel:+917296920057" class="font-bold text-forest-800 hover:underline">+91 7296920057</a>
+                </div>
+                <div>
+                  <span class="text-slate-400 block">Management &amp; Dispatch Desk</span>
+                  <a href="tel:+917876890008" class="font-bold text-forest-800 hover:underline">+91 7876890008</a>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- =================================================================== -->
+    <!-- VIEW 7: FULL CORPORATE ADMIN DASHBOARD                              -->
+    <!-- =================================================================== -->
+    <section id="view-admin" class="page-view hidden py-10 bg-slate-100 min-h-screen">
+      <div class="max-w-7xl mx-auto px-4 sm:px-6">
+        <!-- Admin Authentication Gate (Quick Demo Access + PIN 1234) -->
+        <div id="adminLoginGate" class="max-w-md mx-auto bg-white rounded-2xl p-8 border border-slate-200 shadow-lg my-10">
+          <div class="text-center mb-6">
+            <div class="w-14 h-14 rounded-2xl bg-forest-800 text-gold-400 flex items-center justify-center text-2xl mx-auto mb-3">
+              <i class="fa-solid fa-shield-halved"></i>
+            </div>
+            <h2 class="font-corporate text-xl font-bold text-forest-900">Corporate Admin Portal</h2>
+            <p class="text-xs text-slate-500 mt-1">GJ Global Agro Trade — Internal Operations &amp; Compliance Desk</p>
+          </div>
+          <div class="space-y-4">
+            <div>
+              <label class="block text-xs font-semibold text-slate-700 mb-1">Admin Access PIN (Default: <code class="bg-slate-100 px-1.5 py-0.5 rounded">1234</code>)</label>
+              <input type="password" id="adminPinInput" value="1234" class="w-full rounded-xl border border-slate-300 px-4 py-3 text-center font-mono text-lg tracking-widest focus:border-forest-800 focus:outline-none" />
+            </div>
+            <button onclick="loginAdmin()" class="w-full bg-forest-800 hover:bg-forest-700 text-white font-bold py-3 rounded-xl shadow transition cursor-pointer">
+              Access Admin Dashboard
+            </button>
+          </div>
+        </div>
+
+        <!-- Authenticated Admin Workspace -->
+        <div id="adminWorkspace" class="hidden space-y-6">
+          <!-- Admin Top Header -->
+          <div class="bg-forest-900 text-white rounded-2xl p-5 sm:p-6 flex flex-col sm:flex-row sm:items-center justify-between gap-4 border-b-4 border-gold-500">
+            <div>
+              <span class="text-[11px] font-bold uppercase tracking-widest text-gold-400">Enterprise Operations Control</span>
+              <h1 class="font-corporate text-xl sm:text-2xl font-bold">GJ Global Agro Trade — Admin Dashboard</h1>
+            </div>
+            <div class="flex items-center gap-3">
+              <span class="text-xs bg-white/10 px-3 py-1.5 rounded-lg text-gold-200">
+                <i class="fa-solid fa-circle text-emerald-400 text-[8px] mr-1.5"></i>Logged in: Management Desk
+              </span>
+              <button onclick="logoutAdmin()" class="bg-red-500/20 hover:bg-red-500/30 text-red-200 border border-red-400/30 px-3.5 py-1.5 rounded-lg text-xs font-semibold cursor-pointer">
+                Lock Admin
+              </button>
+            </div>
+          </div>
+
+          <!-- Admin Module Navigation Bar -->
+          <div class="flex flex-wrap gap-2 bg-white p-2 rounded-2xl border border-slate-200 shadow-sm">
+            <button onclick="switchAdminTab('overview')" data-atab="overview" class="admin-tab-btn bg-forest-800 text-white px-4 py-2 rounded-xl text-xs font-bold cursor-pointer"><i class="fa-solid fa-chart-pie mr-1.5"></i>Dashboard</button>
+            <button onclick="switchAdminTab('enquiries')" data-atab="enquiries" class="admin-tab-btn text-slate-600 hover:bg-slate-100 px-4 py-2 rounded-xl text-xs font-bold cursor-pointer"><i class="fa-solid fa-inbox mr-1.5"></i>Enquiry Management</button>
+            <button onclick="switchAdminTab('dealers')" data-atab="dealers" class="admin-tab-btn text-slate-600 hover:bg-slate-100 px-4 py-2 rounded-xl text-xs font-bold cursor-pointer"><i class="fa-solid fa-store mr-1.5"></i>Dealer Management</button>
+            <button onclick="switchAdminTab('suppliers')" data-atab="suppliers" class="admin-tab-btn text-slate-600 hover:bg-slate-100 px-4 py-2 rounded-xl text-xs font-bold cursor-pointer"><i class="fa-solid fa-wheat-awn mr-1.5"></i>Supplier Management</button>
+            <button onclick="switchAdminTab('verification')" data-atab="verification" class="admin-tab-btn text-slate-600 hover:bg-slate-100 px-4 py-2 rounded-xl text-xs font-bold cursor-pointer"><i class="fa-solid fa-file-circle-check mr-1.5"></i>Document Verification</button>
+            <button onclick="switchAdminTab('staff')" data-atab="staff" class="admin-tab-btn text-slate-600 hover:bg-slate-100 px-4 py-2 rounded-xl text-xs font-bold cursor-pointer"><i class="fa-solid fa-users mr-1.5"></i>Staff Management</button>
+            <button onclick="switchAdminTab('reports')" data-atab="reports" class="admin-tab-btn text-slate-600 hover:bg-slate-100 px-4 py-2 rounded-xl text-xs font-bold cursor-pointer"><i class="fa-solid fa-file-csv mr-1.5"></i>Reports</button>
+            <button onclick="switchAdminTab('settings')" data-atab="settings" class="admin-tab-btn text-slate-600 hover:bg-slate-100 px-4 py-2 rounded-xl text-xs font-bold cursor-pointer"><i class="fa-solid fa-gear mr-1.5"></i>Settings</button>
+          </div>
+
+          <!-- ADMIN TAB 1: DASHBOARD OVERVIEW -->
+          <div id="admin-tab-overview" class="admin-panel space-y-6">
+            <div class="grid sm:grid-cols-2 lg:grid-cols-4 gap-5">
+              <div class="bg-white p-6 rounded-2xl border border-slate-200 shadow-sm">
+                <span class="text-xs font-semibold text-slate-500">Total B2B Enquiries</span>
+                <p id="kpiTotalEnquiries" class="text-3xl font-extrabold text-forest-900 mt-1">0</p>
+                <span class="text-xs text-emerald-600 font-medium mt-2 block"><i class="fa-solid fa-arrow-up mr-1"></i>Cigarette, Khaini &amp; Bidi Units</span>
+              </div>
+              <div class="bg-white p-6 rounded-2xl border border-slate-200 shadow-sm">
+                <span class="text-xs font-semibold text-slate-500">Verified Wholesale Dealers</span>
+                <p id="kpiTotalDealers" class="text-3xl font-extrabold text-forest-900 mt-1">0</p>
+                <span class="text-xs text-gold-700 font-medium mt-2 block">GST &amp; License Compliant</span>
+              </div>
+              <div class="bg-white p-6 rounded-2xl border border-slate-200 shadow-sm">
+                <span class="text-xs font-semibold text-slate-500">Active Leaf Suppliers</span>
+                <p id="kpiTotalSuppliers" class="text-3xl font-extrabold text-forest-900 mt-1">0</p>
+                <span class="text-xs text-slate-600 font-medium mt-2 block">Etah, Farrukhabad &amp; Awadh</span>
+              </div>
+              <div class="bg-white p-6 rounded-2xl border border-slate-200 shadow-sm">
+                <span class="text-xs font-semibold text-slate-500">Pending KYC Verifications</span>
+                <p id="kpiPendingDocs" class="text-3xl font-extrabold text-amber-600 mt-1">0</p>
+                <span class="text-xs text-slate-500 font-medium mt-2 block">Awaiting Compliance Sign-off</span>
+              </div>
+            </div>
+
+            <div class="bg-white rounded-2xl p-6 border border-slate-200 shadow-sm">
+              <h3 class="font-bold text-forest-900 mb-4">Recent B2B Trade &amp; Compliance Activity</h3>
+              <div class="overflow-x-auto">
+                <table class="w-full text-left text-xs">
+                  <thead class="bg-slate-50 text-slate-600 uppercase border-b border-slate-200">
+                    <tr>
+                      <th class="py-3 px-4">Ref ID</th>
+                      <th class="py-3 px-4">Category</th>
+                      <th class="py-3 px-4">Entity / Firm</th>
+                      <th class="py-3 px-4">Grade / Details</th>
+                      <th class="py-3 px-4">Status</th>
+                    </tr>
+                  </thead>
+                  <tbody id="adminOverviewTable" class="divide-y divide-slate-100"></tbody>
+                </table>
+              </div>
+            </div>
+          </div>
+
+          <!-- ADMIN TAB 2: ENQUIRY MANAGEMENT -->
+          <div id="admin-tab-enquiries" class="admin-panel hidden bg-white rounded-2xl p-6 border border-slate-200 shadow-sm space-y-4">
+            <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-3">
+              <div>
+                <h3 class="font-bold text-lg text-forest-900">B2B Enquiry Management System</h3>
+                <p class="text-xs text-slate-500">Update status or trigger automated email notifications to prospective buyers &amp; suppliers.</p>
+              </div>
+            </div>
+            <div class="overflow-x-auto">
+              <table class="w-full text-left text-xs">
+                <thead class="bg-slate-50 text-slate-600 uppercase border-b border-slate-200">
+                  <tr>
+                    <th class="py-3 px-3">Ref ID</th>
+                    <th class="py-3 px-3">Type</th>
+                    <th class="py-3 px-3">Company &amp; Contact</th>
+                    <th class="py-3 px-3">GSTIN / Region</th>
+                    <th class="py-3 px-3">Requirement</th>
+                    <th class="py-3 px-3">Status</th>
+                    <th class="py-3 px-3">Actions</th>
+                  </tr>
+                </thead>
+                <tbody id="adminEnquiriesTable" class="divide-y divide-slate-100"></tbody>
+              </table>
+            </div>
+          </div>
+
+          <!-- ADMIN TAB 3: DEALER MANAGEMENT -->
+          <div id="admin-tab-dealers" class="admin-panel hidden bg-white rounded-2xl p-6 border border-slate-200 shadow-sm space-y-4">
+            <h3 class="font-bold text-lg text-forest-900">Registered Wholesale Dealers &amp; Retailers</h3>
+            <div class="overflow-x-auto">
+              <table class="w-full text-left text-xs">
+                <thead class="bg-slate-50 text-slate-600 uppercase border-b border-slate-200">
+                  <tr>
+                    <th class="py-3 px-4">Dealer ID</th>
+                    <th class="py-3 px-4">Firm Name</th>
+                    <th class="py-3 px-4">Proprietor</th>
+                    <th class="py-3 px-4">GSTIN &amp; PAN</th>
+                    <th class="py-3 px-4">Verification</th>
+                  </tr>
+                </thead>
+                <tbody id="adminDealersTable" class="divide-y divide-slate-100"></tbody>
+              </table>
+            </div>
+          </div>
+
+          <!-- ADMIN TAB 4: SUPPLIER MANAGEMENT -->
+          <div id="admin-tab-suppliers" class="admin-panel hidden bg-white rounded-2xl p-6 border border-slate-200 shadow-sm space-y-4">
+            <h3 class="font-bold text-lg text-forest-900">Raw Tobacco Leaf Suppliers (Etah, Farrukhabad &amp; Awadh)</h3>
+            <div class="overflow-x-auto">
+              <table class="w-full text-left text-xs">
+                <thead class="bg-slate-50 text-slate-600 uppercase border-b border-slate-200">
+                  <tr>
+                    <th class="py-3 px-4">Supplier ID</th>
+                    <th class="py-3 px-4">Grower / Aggregator</th>
+                    <th class="py-3 px-4">Sourcing Belt</th>
+                    <th class="py-3 px-4">Leaf Variety &amp; Lot</th>
+                    <th class="py-3 px-4">Status</th>
+                  </tr>
+                </thead>
+                <tbody id="adminSuppliersTable" class="divide-y divide-slate-100"></tbody>
+              </table>
+            </div>
+          </div>
+
+          <!-- ADMIN TAB 5: DOCUMENT VERIFICATION -->
+          <div id="admin-tab-verification" class="admin-panel hidden bg-white rounded-2xl p-6 border border-slate-200 shadow-sm space-y-4">
+            <h3 class="font-bold text-lg text-forest-900">KYC &amp; License Document Verification Queue</h3>
+            <div id="adminDocsList" class="grid md:grid-cols-2 gap-4"></div>
+          </div>
+
+          <!-- ADMIN TAB 6: STAFF MANAGEMENT -->
+          <div id="admin-tab-staff" class="admin-panel hidden bg-white rounded-2xl p-6 border border-slate-200 shadow-sm space-y-4">
+            <h3 class="font-bold text-lg text-forest-900">Executive Leadership &amp; Staff Accounts</h3>
+            <div class="grid sm:grid-cols-2 lg:grid-cols-4 gap-4 text-xs">
+              <div class="p-4 rounded-xl border border-slate-200 bg-slate-50">
+                <span class="font-bold text-gold-700 uppercase">Founder / Super Admin</span>
+                <h4 class="text-base font-bold text-forest-900 mt-1">Jugal Kishor</h4>
+                <p class="text-slate-600 mt-1">Phone: +91 8890046180</p>
+                <span class="inline-block mt-2 bg-emerald-100 text-emerald-800 px-2 py-0.5 rounded font-semibold">Full Access</span>
+              </div>
+              <div class="p-4 rounded-xl border border-slate-200 bg-slate-50">
+                <span class="font-bold text-gold-700 uppercase">Director / Compliance</span>
+                <h4 class="text-base font-bold text-forest-900 mt-1">Gagandeep Kaur</h4>
+                <p class="text-slate-600 mt-1">Phone: +91 7296920057</p>
+                <span class="inline-block mt-2 bg-emerald-100 text-emerald-800 px-2 py-0.5 rounded font-semibold">KYC &amp; Tax Approval</span>
+              </div>
+              <div class="p-4 rounded-xl border border-slate-200 bg-slate-50">
+                <span class="font-bold text-forest-700 uppercase">Operations Desk</span>
+                <h4 class="text-base font-bold text-forest-900 mt-1">Management Team</h4>
+                <p class="text-slate-600 mt-1">Phone: +91 7876890008</p>
+                <span class="inline-block mt-2 bg-forest-100 text-forest-800 px-2 py-0.5 rounded font-semibold">Enquiry &amp; Dispatch</span>
+              </div>
+              <div class="p-4 rounded-xl border border-slate-200 bg-slate-50">
+                <span class="font-bold text-forest-700 uppercase">Factory Supervisor</span>
+                <h4 class="text-base font-bold text-forest-900 mt-1">Etah Grading Unit</h4>
+                <p class="text-slate-600 mt-1">Location: Etah District, UP</p>
+                <span class="inline-block mt-2 bg-forest-100 text-forest-800 px-2 py-0.5 rounded font-semibold">Inventory &amp; QC</span>
+              </div>
+            </div>
+          </div>
+
+          <!-- ADMIN TAB 7: REPORTS -->
+          <div id="admin-tab-reports" class="admin-panel hidden bg-white rounded-2xl p-6 border border-slate-200 shadow-sm space-y-5">
+            <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-3">
+              <div>
+                <h3 class="font-bold text-lg text-forest-900">Monthly Procurement &amp; Wholesale Dispatch Report</h3>
+                <p class="text-xs text-slate-500">Summary of Etah factory grading and B2B dispatches across Cigarette, Khaini, and Bidi segments.</p>
+              </div>
+              <button onclick="exportAdminCSV()" class="bg-forest-800 hover:bg-forest-700 text-white text-xs font-bold px-4 py-2.5 rounded-xl cursor-pointer">
+                <i class="fa-solid fa-download mr-1.5"></i>Export Enquiries CSV
+              </button>
+            </div>
+            <div class="grid sm:grid-cols-3 gap-4 text-xs">
+              <div class="p-4 rounded-xl bg-forest-50 border border-forest-100">
+                <span class="text-slate-500">Etah &amp; Farrukhabad Procurement</span>
+                <p class="text-xl font-extrabold text-forest-900 mt-1">1,450 Quintals</p>
+                <span class="text-emerald-700 font-semibold">Cured Leaf Inward (Monthly)</span>
+              </div>
+              <div class="p-4 rounded-xl bg-gold-100/60 border border-gold-200">
+                <span class="text-slate-500">Cigarette &amp; Export Lot Dispatch</span>
+                <p class="text-xl font-extrabold text-forest-900 mt-1">620 Quintals</p>
+                <span class="text-gold-700 font-semibold">Red / Virginia Graded Bales</span>
+              </div>
+              <div class="p-4 rounded-xl bg-slate-50 border border-slate-200">
+                <span class="text-slate-500">Khaini &amp; Bidi Patti Dispatch</span>
+                <p class="text-xl font-extrabold text-forest-900 mt-1">780 Quintals</p>
+                <span class="text-slate-700 font-semibold">Processed Cut Patti &amp; Granules</span>
+              </div>
+            </div>
+          </div>
+
+          <!-- ADMIN TAB 8: SETTINGS -->
+          <div id="admin-tab-settings" class="admin-panel hidden bg-white rounded-2xl p-6 border border-slate-200 shadow-sm space-y-5">
+            <h3 class="font-bold text-lg text-forest-900">Corporate Identifiers &amp; Website Settings</h3>
+            <p class="text-xs text-slate-500">Update official GSTIN, CIN/Registration, or Factory Address. Changes reflect immediately across the public portal.</p>
+            <form onsubmit="saveAdminSettings(event)" class="grid sm:grid-cols-2 gap-4 max-w-3xl">
+              <div>
+                <label class="block text-xs font-semibold text-slate-700 mb-1">GSTIN Number</label>
+                <input type="text" id="setGstin" value="09IYMPK1290Q1Z5" class="w-full rounded-xl border border-slate-300 px-3.5 py-2.5 text-sm font-mono uppercase" />
+              </div>
+              <div>
+                <label class="block text-xs font-semibold text-slate-700 mb-1">CIN / Udyam Registration Number</label>
+                <input type="text" id="setCin" value="UDYAM-UP-23-0048291" class="w-full rounded-xl border border-slate-300 px-3.5 py-2.5 text-sm font-mono uppercase" />
+              </div>
+              <div>
+                <label class="block text-xs font-semibold text-slate-700 mb-1">PAN Number (Verified)</label>
+                <input type="text" value="IYMPK1290Q" readonly class="w-full rounded-xl border border-slate-200 bg-slate-50 px-3.5 py-2.5 text-sm font-mono text-slate-600" />
+              </div>
+              <div>
+                <label class="block text-xs font-semibold text-slate-700 mb-1">Tobacco Board Registration</label>
+                <input type="text" value="TB/EXP.TOB. PR/2035/796" readonly class="w-full rounded-xl border border-slate-200 bg-slate-50 px-3.5 py-2.5 text-sm font-mono text-slate-600" />
+              </div>
+              <div class="sm:col-span-2">
+                <label class="block text-xs font-semibold text-slate-700 mb-1">Factory &amp; Warehouse Address</label>
+                <input type="text" id="setAddress" value="Etah District Material Factory & Agro Warehouse, Etah, Uttar Pradesh - 207001" class="w-full rounded-xl border border-slate-300 px-3.5 py-2.5 text-sm" />
+              </div>
+              <div class="sm:col-span-2">
+                <button type="submit" class="bg-forest-800 hover:bg-forest-700 text-white font-bold px-6 py-3 rounded-xl text-xs cursor-pointer">
+                  Save &amp; Publish Corporate Details
+                </button>
+              </div>
+            </form>
+          </div>
+        </div>
+      </div>
+    </section>
+
+  </main>
+
+  <!-- ===================================================================== -->
+  <!-- 4. DOWNLOADABLE / PRINTABLE CORPORATE PROFILE DOSSIER MODAL           -->
+  <!-- ===================================================================== -->
+  <div id="dossierModal" class="fixed inset-0 z-50 hidden bg-black/70 backdrop-blur-sm flex items-center justify-center p-4 overflow-y-auto">
+    <div class="bg-white max-w-3xl w-full rounded-2xl shadow-2xl overflow-hidden my-8">
+      <div class="bg-forest-800 text-white px-6 py-4 flex items-center justify-between no-print">
+        <span class="font-corporate font-bold text-sm sm:text-base">Corporate Profile Dossier — Print / Save as PDF</span>
+        <div class="flex items-center gap-2">
+          <button onclick="window.print()" class="bg-gold-500 hover:bg-gold-400 text-forest-900 text-xs font-bold px-4 py-2 rounded-lg cursor-pointer">
+            <i class="fa-solid fa-print mr-1"></i>Print / Save PDF
+          </button>
+          <button onclick="closeDossierModal()" class="text-slate-300 hover:text-white px-2.5 py-1 text-lg cursor-pointer">&times;</button>
+        </div>
+      </div>
+
+      <!-- Printable Corporate Dossier Content -->
+      <div id="printable-dossier" class="p-6 sm:p-10 space-y-6 text-slate-800">
+        <div class="flex flex-col sm:flex-row items-center justify-between border-b-2 border-forest-800 pb-5 gap-4">
+          <div class="flex items-center gap-4">
+            <img src="assets/gj-logo-placeholder.svg" alt="Logo" class="w-20 h-20 object-contain border border-slate-200 rounded-xl p-1" />
+            <div>
+              <h2 class="font-corporate text-2xl font-extrabold text-forest-900">GJ GLOBAL AGRO TRADE</h2>
+              <p class="text-xs font-bold text-gold-700 uppercase tracking-wider">Tobacco Raw Material Sourcing, Processing &amp; B2B Supply</p>
+              <p class="text-xs text-slate-500 mt-1 dyn-address">Etah District Material Factory &amp; Agro Warehouse, Etah, Uttar Pradesh</p>
+            </div>
+          </div>
+          <div class="text-left sm:text-right text-xs">
+            <span class="bg-forest-800 text-gold-300 font-bold px-3 py-1 rounded">B2B CORPORATE DOSSIER</span>
+            <p class="font-mono font-bold mt-2">PAN: IYMPK1290Q</p>
+            <p class="font-mono">TB Reg: TB/EXP.TOB. PR/2035/796</p>
+          </div>
+        </div>
+
+        <div class="grid sm:grid-cols-2 gap-6 text-xs">
+          <div class="space-y-2">
+            <h3 class="font-bold text-sm text-forest-800 uppercase border-b border-slate-200 pb-1">Core Business Operations</h3>
+            <ul class="space-y-1 text-slate-700 list-disc pl-4">
+              <li>Direct raw tobacco leaf purchasing in <strong>Etah, Farrukhabad &amp; Awadh (U.P.)</strong></li>
+              <li>Primary grading, cutting &amp; moisture conditioning at <strong>Etah District Material Factory</strong></li>
+              <li>Bulk raw material supply to <strong>Cigarette Manufacturing Companies</strong></li>
+              <li>Processed Khaini Patti &amp; Bidi Patti wholesale distribution</li>
+              <li>Authorized Export Operations under Tobacco Board Form-14</li>
+            </ul>
+          </div>
+          <div class="space-y-2">
+            <h3 class="font-bold text-sm text-forest-800 uppercase border-b border-slate-200 pb-1">Statutory &amp; License Details</h3>
+            <p><strong>Entity:</strong> M/s. GJ Global Agro Trade</p>
+            <p><strong>Tobacco Board Reg. No.:</strong> TB/EXP.TOB. PR/2035/796 (Valid: 01/01/2024 – 20/09/2031)</p>
+            <p><strong>PAN Number:</strong> IYMPK1290Q</p>
+            <p><strong>GSTIN:</strong> <span class="dyn-gstin">09IYMPK1290Q1Z5</span></p>
+            <p><strong>CIN / Reg.:</strong> <span class="dyn-cin">UDYAM-UP-23-0048291</span></p>
+          </div>
+        </div>
+
+        <div class="bg-slate-50 p-4 rounded-xl border border-slate-200 text-xs grid sm:grid-cols-3 gap-4">
+          <div>
+            <span class="text-slate-500 block">Founder</span>
+            <strong class="text-forest-900 text-sm">Jugal Kishor</strong>
+            <span class="block font-mono mt-0.5">+91 8890046180</span>
+          </div>
+          <div>
+            <span class="text-slate-500 block">Director</span>
+            <strong class="text-forest-900 text-sm">Gagandeep Kaur</strong>
+            <span class="block font-mono mt-0.5">+91 7296920057</span>
+          </div>
+          <div>
+            <span class="text-slate-500 block">Management Team Desk</span>
+            <strong class="text-forest-900 text-sm">Operations &amp; Dispatch</strong>
+            <span class="block font-mono mt-0.5">+91 7876890008</span>
+          </div>
+        </div>
+
+        <p class="text-[10px] text-slate-500 border-t border-slate-200 pt-3">
+          STATUTORY NOTICE: This corporate profile is intended strictly for licensed B2B trade counterparties (18+ years) in compliance with COTPA 2003 and Tobacco Board regulations.
+        </p>
+      </div>
+    </div>
+  </div>
+
+  <!-- ===================================================================== -->
+  <!-- 5. PERSISTENT CORPORATE FOOTER & STATUTORY WARNINGS                   -->
+  <!-- ===================================================================== -->
+  <footer class="bg-forest-900 text-slate-300 border-t-4 border-gold-500">
+    <!-- Mandatory Statutory Tobacco Health & COTPA 2003 Notice Strip -->
+    <div class="bg-black/40 border-b border-white/10">
+      <div class="max-w-7xl mx-auto px-4 sm:px-6 py-4 text-xs text-slate-300 leading-relaxed">
+        <p class="font-bold text-gold-400 uppercase tracking-wider mb-1">
+          <i class="fa-solid fa-triangle-exclamation mr-1.5"></i>Statutory Compliance &amp; Health Warning Notice (COTPA 2003 / NTCP)
+        </p>
+        <p class="text-[11px] text-slate-300">
+          Consumption of tobacco products is injurious to health. Under the Cigarettes and Other Tobacco Products (Prohibition of Advertisement and Regulation of Trade and Commerce, Production, Supply and Distribution) Act, 2003 (COTPA), direct or indirect advertisement of tobacco products, sale to minors (under 18 years), and sale within 100 yards of educational institutions are strictly prohibited. This website operates exclusively as a corporate B2B compliance and raw-material trade information portal.
+        </p>
+      </div>
+    </div>
+
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 py-12 grid md:grid-cols-2 lg:grid-cols-4 gap-8 text-xs">
+      <div class="space-y-3">
+        <div class="flex items-center gap-3">
+          <img src="assets/gj-logo-placeholder.svg" alt="GJ Global Agro Trade" class="w-12 h-12 rounded-lg bg-white p-0.5 object-contain" onerror="this.onerror=null; this.src='https://placehold.co/80x80/0f3923/c59b27?text=GJ';" />
+          <div>
+            <h4 class="font-corporate text-base font-bold text-white">GJ Global Agro Trade</h4>
+            <span class="text-gold-400 text-[11px]">Lawful Tobacco Raw Material Supply</span>
+          </div>
+        </div>
+        <p class="text-slate-400 leading-relaxed">
+          Sourcing, factory grading, wholesale trading, and export supply of cured tobacco leaf and processed patti from Uttar Pradesh.
+        </p>
+      </div>
+
+      <div class="space-y-2.5">
+        <h4 class="font-bold text-white uppercase tracking-wider">Quick Navigation</h4>
+        <ul class="space-y-1.5 text-slate-400">
+          <li><button onclick="switchSection('home')" class="hover:text-gold-300 cursor-pointer">Corporate Home</button></li>
+          <li><button onclick="switchSection('about')" class="hover:text-gold-300 cursor-pointer">About &amp; Leadership</button></li>
+          <li><button onclick="switchSection('materials')" class="hover:text-gold-300 cursor-pointer">Raw Material Grades</button></li>
+          <li><button onclick="switchSection('network')" class="hover:text-gold-300 cursor-pointer">Etah Factory &amp; Supply Network</button></li>
+          <li><button onclick="switchSection('documents')" class="hover:text-gold-300 cursor-pointer">Documents, Privacy &amp; Terms</button></li>
+        </ul>
+      </div>
+
+      <div class="space-y-2.5">
+        <h4 class="font-bold text-white uppercase tracking-wider">Statutory Identifiers</h4>
+        <ul class="space-y-1.5 text-slate-300 font-mono">
+          <li>PAN: <span class="text-gold-300">IYMPK1290Q</span></li>
+          <li>GSTIN: <span class="text-gold-300 dyn-gstin">09IYMPK1290Q1Z5</span></li>
+          <li>TB Reg: <span class="text-gold-300">TB/EXP.TOB. PR/2035/796</span></li>
+          <li>Valid: <span class="text-emerald-400">01/01/2024 – 20/09/2031</span></li>
+        </ul>
+      </div>
+
+      <div class="space-y-2.5">
+        <h4 class="font-bold text-white uppercase tracking-wider">Direct Contact Desk</h4>
+        <p class="text-slate-400 dyn-address">Etah District Material Factory &amp; Warehouse, Uttar Pradesh</p>
+        <p><strong class="text-gold-300">Founder (Jugal Kishor):</strong> +91 8890046180</p>
+        <p><strong class="text-gold-300">Director (Gagandeep Kaur):</strong> +91 7296920057</p>
+        <p><strong class="text-gold-300">Management Team:</strong> +91 7876890008</p>
+      </div>
+    </div>
+
+    <div class="border-t border-white/10 py-4 text-center text-[11px] text-slate-400">
+      &copy; 2026 M/s. GJ Global Agro Trade. All Rights Reserved. | B2B Corporate &amp; Regulatory Information Portal.
+    </div>
+  </footer>
+
+  <!-- ===================================================================== -->
+  <!-- JAVASCRIPT LOGIC: NAVIGATION, DATA STORE, KYC TRACKER & ADMIN PANEL   -->
+  <!-- ===================================================================== -->
+  <script>
+    // Initial Sample B2B Records (Stored in localStorage so user submissions persist)
+    const DEFAULT_RECORDS = [
+      {
+        id: 'GJ-2026-101',
+        type: 'Wholesale / Manufacturer Buyer',
+        companyName: 'Kanpur Crown Tobacco & Cigarettes Ltd.',
+        contactPerson: 'R. K. Sharma (VP Procurement)',
+        phone: '+91 9839011220',
+        email: 'procurement@kanpurcrown.in',
+        gstin: '09AAACR5055K1Z2',
+        pan: 'AAACR5055K',
+        materialGrade: 'Red / Virginia Cured Leaf Bundles (Cigarette Supply)',
+        quantity: '350 Quintals',
+        location: 'Uttar Pradesh',
+        docFile: 'GST_&_Factory_License.pdf',
+        status: 'Approved',
+        date: '2026-11-24'
+      },
+      {
+        id: 'GJ-2026-102',
+        type: 'Dealer & Retailer KYC Verification',
+        companyName: 'Bundelkhand Agro & Khaini Traders',
+        contactPerson: 'Mahesh Gupta',
+        phone: '+91 9415022334',
+        email: 'mahesh.traders@gmail.com',
+        gstin: '09BGHPM4412L1Z8',
+        pan: 'BGHPM4412L',
+        materialGrade: 'Processed Khaini Patti & Cut Flakes',
+        quantity: '120 Quintals',
+        location: 'Jhansi, UP',
+        docFile: 'Dealer_KYC_Bundle.pdf',
+        status: 'Under Review',
+        date: '2026-11-27'
+      },
+      {
+        id: 'GJ-2026-103',
+        type: 'Raw Tobacco Leaf Supplier',
+        companyName: 'Aliganj Kisan Tobacco Producers Group',
+        contactPerson: 'Suresh Yadav',
+        phone: '+91 9760044551',
+        email: 'aliganj.growers@gmail.com',
+        gstin: '09UNREG-FARMER',
+        pan: 'CJDPY8821K',
+        materialGrade: 'Sun & Air-Cured Whole Leaf Bundles',
+        quantity: '240 Quintals',
+        location: 'Etah District, UP',
+        docFile: 'Mandi_Pass_Receipt.jpg',
+        status: 'Approved',
+        date: '2026-11-28'
+      }
+    ];
+
+    let b2bRecords = JSON.parse(localStorage.getItem('gj_b2b_records')) || DEFAULT_RECORDS;
+    let corpSettings = JSON.parse(localStorage.getItem('gj_corp_settings')) || {
+      gstin: '09IYMPK1290Q1Z5',
+      cin: 'UDYAM-UP-23-0048291',
+      address: 'Etah District Material Factory & Agro Warehouse, Etah, Uttar Pradesh - 207001'
+    };
+
+    // Age Gate Verification
+    window.addEventListener('DOMContentLoaded', () => {
+      if (sessionStorage.getItem('gj_age_verified') === 'true') {
+        document.getElementById('ageGateModal').classList.add('hidden');
+      }
+      applyCorporateSettings();
+      renderAdminData();
+    });
+
+    function confirmAgeGate() {
+      sessionStorage.setItem('gj_age_verified', 'true');
+      document.getElementById('ageGateModal').classList.add('hidden');
+      showToast('Compliance Confirmed', 'Welcome to M/s. GJ Global Agro Trade B2B Portal.');
+    }
+
+    function declineAgeGate() {
+      document.getElementById('ageDeclineMsg').classList.remove('hidden');
+    }
+
+    // Navigation Switching
+    function switchSection(sectionId) {
+      document.querySelectorAll('.page-view').forEach(el => el.classList.add('hidden'));
+      const target = document.getElementById('view-' + sectionId);
+      if (target) target.classList.remove('hidden');
+
+      document.querySelectorAll('.nav-btn').forEach(btn => {
+        if (btn.dataset.nav === sectionId) {
+          btn.classList.add('bg-forest-50', 'text-forest-800', 'font-semibold');
+          btn.classList.remove('text-slate-600');
+        } else {
+          btn.classList.remove('bg-forest-50', 'text-forest-800', 'font-semibold');
+          btn.classList.add('text-slate-600');
+        }
+      });
+
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+      if (sectionId === 'admin') renderAdminData();
+    }
+
+    function toggleMobileMenu() {
+      document.getElementById('mobileMenu').classList.toggle('hidden');
+    }
+
+    // Filter Raw Materials
+    function filterMaterials(category) {
+      document.querySelectorAll('.mat-filter').forEach(btn => {
+        btn.classList.remove('bg-forest-800', 'text-white');
+        btn.classList.add('bg-white', 'border', 'border-slate-200', 'text-slate-700');
+      });
+      event.target.classList.remove('bg-white', 'border', 'border-slate-200', 'text-slate-700');
+      event.target.classList.add('bg-forest-800', 'text-white');
+
+      document.querySelectorAll('.material-card').forEach(card => {
+        if (category === 'all' || card.dataset.cat.includes(category)) {
+          card.classList.remove('hidden');
+        } else {
+          card.classList.add('hidden');
+        }
+      });
+    }
+
+    // Prefill B2B Enquiry Form from Product / Vertical Cards
+    function prefillEnquiry(subject) {
+      switchSection('enquiry');
+      switchEnquiryTab('buyer');
+      const select = document.getElementById('buyerMaterialSelect');
+      let found = false;
+      for (let i = 0; i < select.options.length; i++) {
+        if (select.options[i].value === subject) {
+          select.selectedIndex = i;
+          found = true;
+          break;
+        }
+      }
+      if (!found) {
+        const opt = document.createElement('option');
+        opt.value = subject;
+        opt.textContent = subject;
+        select.appendChild(opt);
+        select.value = subject;
+      }
+    }
+
+    // Switch Tabs inside B2B Enquiry Portal
+    function switchEnquiryTab(tabName) {
+      document.querySelectorAll('.enq-form').forEach(f => f.classList.add('hidden'));
+      document.getElementById('form-' + tabName).classList.remove('hidden');
+
+      document.querySelectorAll('.enq-tab').forEach(t => {
+        t.classList.remove('bg-white', 'text-forest-800', 'border-b-2', 'border-forest-800');
+        t.classList.add('text-slate-600');
+      });
+      const activeTab = document.getElementById('tab-' + tabName);
+      activeTab.classList.add('bg-white', 'text-forest-800', 'border-b-2', 'border-forest-800');
+      activeTab.classList.remove('text-slate-600');
+    }
+
+    // Handle B2B Form Submissions
+    function handleB2BSubmit(e, formType) {
+      e.preventDefault();
+      const formData = new FormData(e.target);
+      const refId = 'GJ-2026-' + Math.floor(104 + Math.random() * 890);
+      const fileInput = document.getElementById('kycFileInput');
+      const uploadedName = (formType.includes('KYC') && fileInput && fileInput.files.length > 0)
+        ? fileInput.files[0].name
+        : (formType.includes('KYC') ? 'GST_Trade_License.pdf' : 'B2B_Enquiry_Form');
+
+      const newRecord = {
+        id: refId,
+        type: formType,
+        companyName: formData.get('companyName') || 'Registered Entity',
+        contactPerson: formData.get('contactPerson') || 'Authorized Signatory',
+        phone: formData.get('phone') || '',
+        email: formData.get('email') || 'desk@gjglobalagro.in',
+        gstin: (formData.get('gstin') || 'Verified on Call').toUpperCase(),
+        pan: (formData.get('pan') || 'Pending').toUpperCase(),
+        materialGrade: formData.get('materialGrade') || 'Standard Grade',
+        quantity: formData.get('quantity') || 'Bulk Lot',
+        location: formData.get('location') || 'Uttar Pradesh',
+        docFile: uploadedName,
+        status: 'Pending Review',
+        date: new Date().toISOString().split('T')[0]
+      };
+
+      b2bRecords.unshift(newRecord);
+      localStorage.setItem('gj_b2b_records', JSON.stringify(b2bRecords));
+      e.target.reset();
+
+      // Auto-populate tracker for immediate feedback
+      document.getElementById('trackIdInput').value = refId;
+      trackEnquiryStatus();
+      showToast('Submission Recorded • Ref: ' + refId, 'Your B2B request has been logged in our compliance system.');
+    }
+
+    // Live Enquiry / KYC Status Tracker
+    function trackEnquiryStatus() {
+      const queryId = document.getElementById('trackIdInput').value.trim().toUpperCase();
+      const box = document.getElementById('trackResultBox');
+      if (!queryId) return;
+
+      const match = b2bRecords.find(r => r.id.toUpperCase() === queryId);
+      box.classList.remove('hidden');
+
+      if (match) {
+        const badgeColor = match.status === 'Approved' ? 'text-emerald-300' : 'text-gold-300';
+        box.innerHTML = `
+          <div class="flex justify-between items-center border-b border-white/15 pb-1.5">
+            <span class="font-mono font-bold text-gold-300">${match.id}</span>
+            <span class="font-bold ${badgeColor}">${match.status}</span>
+          </div>
+          <p class="text-white font-semibold pt-1">${match.companyName}</p>
+          <p class="text-slate-300">Category: ${match.type}</p>
+          <p class="text-slate-300">Item/License: ${match.materialGrade}</p>
+          <p class="text-slate-400 text-[11px]">Submitted on: ${match.date}</p>
+        `;
+      } else {
+        box.innerHTML = `<p class="text-amber-300">No record found for <strong>${queryId}</strong>. Please check your Reference ID or call +91 7876890008.</p>`;
+      }
+    }
+
+    // Dossier Modal Controls
+    function openDossierModal() {
+      document.getElementById('dossierModal').classList.remove('hidden');
+    }
+    function closeDossierModal() {
+      document.getElementById('dossierModal').classList.add('hidden');
+    }
+
+    // Admin Login & Tab Controls
+    function loginAdmin() {
+      const pin = document.getElementById('adminPinInput').value;
+      if (pin === '1234') {
+        document.getElementById('adminLoginGate').classList.add('hidden');
+        document.getElementById('adminWorkspace').classList.remove('hidden');
+        renderAdminData();
+        showToast('Admin Authenticated', 'Demo access only. This browser-only panel is not secure production authentication.');
+      } else {
+        showToast('Invalid PIN', 'Demo PIN is 1234. Replace with secure server-side authentication before production.');
+      }
+    }
+
+    function logoutAdmin() {
+      document.getElementById('adminWorkspace').classList.add('hidden');
+      document.getElementById('adminLoginGate').classList.remove('hidden');
+    }
+
+    function switchAdminTab(tabName) {
+      document.querySelectorAll('.admin-panel').forEach(p => p.classList.add('hidden'));
+      document.getElementById('admin-tab-' + tabName).classList.remove('hidden');
+
+      document.querySelectorAll('.admin-tab-btn').forEach(b => {
+        if (b.dataset.atab === tabName) {
+          b.classList.add('bg-forest-800', 'text-white');
+          b.classList.remove('text-slate-600', 'hover:bg-slate-100');
+        } else {
+          b.classList.remove('bg-forest-800', 'text-white');
+          b.classList.add('text-slate-600', 'hover:bg-slate-100');
+        }
+      });
+    }
+
+    function renderAdminData() {
+      const dealers = b2bRecords.filter(r => r.type.includes('Dealer') || r.type.includes('Buyer'));
+      const suppliers = b2bRecords.filter(r => r.type.includes('Supplier'));
+      const pending = b2bRecords.filter(r => r.status !== 'Approved');
+
+      document.getElementById('kpiTotalEnquiries').textContent = b2bRecords.length;
+      document.getElementById('kpiTotalDealers').textContent = dealers.length;
+      document.getElementById('kpiTotalSuppliers').textContent = suppliers.length;
+      document.getElementById('kpiPendingDocs').textContent = pending.length;
+
+      // Overview Table
+      document.getElementById('adminOverviewTable').innerHTML = b2bRecords.slice(0, 5).map(r => `
+        <tr class="hover:bg-slate-50">
+          <td class="py-3 px-4 font-mono font-bold text-forest-800">${r.id}</td>
+          <td class="py-3 px-4">${r.type}</td>
+          <td class="py-3 px-4 font-semibold">${r.companyName}</td>
+          <td class="py-3 px-4 text-slate-600">${r.materialGrade}</td>
+          <td class="py-3 px-4"><span class="px-2.5 py-1 rounded-full text-[11px] font-bold ${r.status === 'Approved' ? 'bg-emerald-100 text-emerald-800' : 'bg-amber-100 text-amber-800'}">${r.status}</span></td>
+        </tr>
+      `).join('');
+
+      // Enquiries Full Table
+      document.getElementById('adminEnquiriesTable').innerHTML = b2bRecords.map((r, idx) => `
+        <tr class="hover:bg-slate-50">
+          <td class="py-3 px-3 font-mono font-bold text-forest-900">${r.id}<span class="block text-[10px] text-slate-400">${r.date}</span></td>
+          <td class="py-3 px-3 font-medium">${r.type}</td>
+          <td class="py-3 px-3"><strong>${r.companyName}</strong><span class="block text-slate-500">${r.contactPerson} • ${r.phone}</span></td>
+          <td class="py-3 px-3 font-mono">${r.gstin}<span class="block font-sans text-slate-500">${r.location}</span></td>
+          <td class="py-3 px-3">${r.materialGrade}<span class="block text-slate-500">Qty: ${r.quantity}</span></td>
+          <td class="py-3 px-3">
+            <select onchange="updateRecordStatus(${idx}, this.value)" class="rounded-lg border border-slate-300 px-2 py-1 text-xs font-semibold bg-white">
+              <option value="Pending Review" ${r.status === 'Pending Review' ? 'selected' : ''}>Pending Review</option>
+              <option value="Under Review" ${r.status === 'Under Review' ? 'selected' : ''}>Under Review</option>
+              <option value="Approved" ${r.status === 'Approved' ? 'selected' : ''}>Approved</option>
+              <option value="Dispatched" ${r.status === 'Dispatched' ? 'selected' : ''}>Dispatched</option>
+            </select>
+          </td>
+          <td class="py-3 px-3">
+            <button onclick="sendEmailNotification('${r.companyName}', '${r.id}')" class="bg-forest-50 hover:bg-forest-100 text-forest-800 font-semibold px-2.5 py-1.5 rounded-lg cursor-pointer" title="Send Email Notification">
+              <i class="fa-solid fa-envelope mr-1"></i>Notify
+            </button>
+          </td>
+        </tr>
+      `).join('');
+
+      // Dealers Table
+      document.getElementById('adminDealersTable').innerHTML = dealers.map(r => `
+        <tr class="hover:bg-slate-50">
+          <td class="py-3 px-4 font-mono font-bold">${r.id}</td>
+          <td class="py-3 px-4 font-semibold">${r.companyName}</td>
+          <td class="py-3 px-4">${r.contactPerson} (${r.phone})</td>
+          <td class="py-3 px-4 font-mono">GST: ${r.gstin} | PAN: ${r.pan}</td>
+          <td class="py-3 px-4"><span class="px-2.5 py-1 rounded-full text-[11px] font-bold ${r.status === 'Approved' ? 'bg-emerald-100 text-emerald-800' : 'bg-amber-100 text-amber-800'}">${r.status}</span></td>
+        </tr>
+      `).join('');
+
+      // Suppliers Table
+      document.getElementById('adminSuppliersTable').innerHTML = suppliers.map(r => `
+        <tr class="hover:bg-slate-50">
+          <td class="py-3 px-4 font-mono font-bold">${r.id}</td>
+          <td class="py-3 px-4 font-semibold">${r.companyName} (${r.contactPerson})</td>
+          <td class="py-3 px-4">${r.location}</td>
+          <td class="py-3 px-4">${r.materialGrade} — <strong>${r.quantity}</strong></td>
+          <td class="py-3 px-4"><span class="px-2.5 py-1 rounded-full text-[11px] font-bold bg-emerald-100 text-emerald-800">${r.status}</span></td>
+        </tr>
+      `).join('');
+
+      // Document Verification Cards
+      document.getElementById('adminDocsList').innerHTML = b2bRecords.map((r, idx) => `
+        <div class="p-4 rounded-xl border border-slate-200 bg-slate-50 flex items-center justify-between gap-4">
+          <div class="text-xs space-y-1">
+            <span class="font-mono font-bold text-forest-800">${r.id}</span>
+            <h4 class="font-bold text-sm text-slate-900">${r.companyName}</h4>
+            <p class="text-slate-600"><i class="fa-solid fa-file-lines mr-1 text-gold-600"></i>File: <strong>${r.docFile}</strong></p>
+            <p class="font-mono text-[11px] text-slate-500">GSTIN: ${r.gstin}</p>
+          </div>
+          <div class="flex flex-col gap-2">
+            <button onclick="updateRecordStatus(${idx}, 'Approved')" class="bg-emerald-700 hover:bg-emerald-600 text-white text-xs font-bold px-3 py-1.5 rounded-lg cursor-pointer">
+              Approve KYC
+            </button>
+            <button onclick="updateRecordStatus(${idx}, 'Under Review')" class="bg-white border border-slate-300 text-slate-700 text-xs font-semibold px-3 py-1.5 rounded-lg cursor-pointer">
+              Hold / Audit
+            </button>
+          </div>
+        </div>
+      `).join('');
+    }
+
+    function updateRecordStatus(index, newStatus) {
+      b2bRecords[index].status = newStatus;
+      localStorage.setItem('gj_b2b_records', JSON.stringify(b2bRecords));
+      renderAdminData();
+      showToast('Status Updated', `${b2bRecords[index].id} marked as "${newStatus}".`);
+    }
+
+    function sendEmailNotification(company, refId) {
+      showToast('Notification Demo', `No email was sent by this static demo. Contact ${company} manually for Ref ${refId}.`);
+    }
+
+    function saveAdminSettings(e) {
+      e.preventDefault();
+      corpSettings.gstin = document.getElementById('setGstin').value.trim().toUpperCase();
+      corpSettings.cin = document.getElementById('setCin').value.trim().toUpperCase();
+      corpSettings.address = document.getElementById('setAddress').value.trim();
+      localStorage.setItem('gj_corp_settings', JSON.stringify(corpSettings));
+      applyCorporateSettings();
+      showToast('Settings Published', 'Updated GSTIN, CIN, and Warehouse Address across the website.');
+    }
+
+    function applyCorporateSettings() {
+      document.querySelectorAll('.dyn-gstin').forEach(el => el.textContent = corpSettings.gstin);
+      document.querySelectorAll('.dyn-cin').forEach(el => el.textContent = corpSettings.cin);
+      document.querySelectorAll('.dyn-address').forEach(el => el.textContent = corpSettings.address);
+      const gstInput = document.getElementById('setGstin');
+      const cinInput = document.getElementById('setCin');
+      const addrInput = document.getElementById('setAddress');
+      if (gstInput) gstInput.value = corpSettings.gstin;
+      if (cinInput) cinInput.value = corpSettings.cin;
+      if (addrInput) addrInput.value = corpSettings.address;
+    }
+
+    function exportAdminCSV() {
+      const headers = ['Ref_ID', 'Type', 'Company_Name', 'Contact_Person', 'Phone', 'GSTIN', 'Material_Grade', 'Quantity', 'Location', 'Status', 'Date'];
+      const rows = b2bRecords.map(r => [r.id, r.type, r.companyName, r.contactPerson, r.phone, r.gstin, r.materialGrade, r.quantity, r.location, r.status, r.date].map(v => `"${String(v).replace(/"/g, '""')}"`).join(','));
+      const csvContent = 'data:text/csv;charset=utf-8,' + [headers.join(','), ...rows].join('\n');
+      const encodedUri = encodeURI(csvContent);
+      const link = document.createElement('a');
+      link.setAttribute('href', encodedUri);
+      link.setAttribute('download', 'GJ_Global_Agro_Trade_B2B_Report.csv');
+      document.body.appendChild(link);
+      link.click();
+      document.body.removeChild(link);
+      showToast('CSV Exported', 'Monthly B2B enquiries and KYC report downloaded.');
+    }
+
+    // Toast Helper
+    let toastTimer;
+    function showToast(title, message) {
+      const box = document.getElementById('toastBox');
+      document.getElementById('toastTitle').textContent = title;
+      document.getElementById('toastMessage').textContent = message;
+      box.classList.remove('hidden');
+      clearTimeout(toastTimer);
+      toastTimer = setTimeout(() => box.classList.add('hidden'), 4000);
+    }
+  </script>
+<div id="staticDemoNotice" style="position:fixed;bottom:12px;left:12px;right:12px;z-index:90;max-width:900px;margin:auto;background:#fff7df;border:1px solid #c59b27;color:#513f13;padding:10px 14px;border-radius:10px;font:12px/1.45 Inter,Arial,sans-serif;box-shadow:0 4px 20px #0002">
+<b>DEMO / PRODUCTION NOTICE:</b> Forms and admin records are stored in this browser only. The demo PIN is not secure; no email is actually sent and uploaded KYC files are not securely transmitted. Do not enter real identity, tax, bank or confidential documents. Connect a secure backend, privacy controls and verified credentials before public production use.
+<button onclick="document.getElementById('staticDemoNotice').remove()" style="float:right;border:0;background:transparent;font-weight:bold;cursor:pointer">✕</button></div>
+</body>
+</html>
