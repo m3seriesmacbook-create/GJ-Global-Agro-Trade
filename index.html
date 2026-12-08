@@ -1,0 +1,1000 @@
+<!DOCTYPE html>
+<html lang="en" class="scroll-smooth">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>GJ Global Agro Trade | B2B Tobacco Raw Material Supply & Compliance Portal</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@600;700;800&family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css" />
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          colors: {
+            forest: {
+              50: '#f1f7f4',
+              100: '#dcebe3',
+              200: '#bad7c8',
+              700: '#164e32',
+              800: '#0f3923',
+              900: '#082415',
+            },
+            gold: {
+              100: '#fbf5e4',
+              200: '#f4e4b8',
+              400: '#d8b24c',
+              500: '#c59b27',
+              600: '#a47d19',
+              700: '#7f5e10',
+            }
+          },
+          fontFamily: {
+            sans: ['Inter', 'sans-serif'],
+            serif: ['Cinzel', 'serif'],
+          }
+        }
+      }
+    }
+  </script>
+  <style>
+    body {
+      font-family: 'Inter', sans-serif;
+      background-color: #faf9f6;
+      color: #1e293b;
+    }
+    .font-corporate {
+      font-family: 'Cinzel', serif;
+    }
+    /* Custom scrollbar */
+    ::-webkit-scrollbar {
+      width: 8px;
+      height: 8px;
+    }
+    ::-webkit-scrollbar-track {
+      background: #f1f5f9;
+    }
+    ::-webkit-scrollbar-thumb {
+      background: #164e32;
+      border-radius: 4px;
+    }
+    /* Print styles for Corporate Profile PDF export */
+    @media print {
+      body * {
+        visibility: hidden;
+      }
+      #printable-dossier, #printable-dossier * {
+        visibility: visible;
+      }
+      #printable-dossier {
+        position: absolute;
+        left: 0;
+        top: 0;
+        width: 100%;
+        background: white !important;
+        color: black !important;
+        padding: 20px !important;
+      }
+      .no-print {
+        display: none !important;
+      }
+    }
+  </style>
+</head>
+<body class="antialiased selection:bg-forest-800 selection:text-gold-200">
+
+  <!-- ===================================================================== -->
+  <!-- 1. MANDATORY 18+ B2B & COTPA 2003 COMPLIANCE VERIFICATION GATE MODAL  -->
+  <!-- ===================================================================== -->
+  <div id="ageGateModal" class="fixed inset-0 z-[100] bg-forest-900/95 backdrop-blur-md flex items-center justify-center p-4">
+    <div class="bg-white max-w-xl w-full rounded-2xl shadow-2xl border-2 border-gold-500 overflow-hidden">
+      <div class="bg-forest-800 px-6 py-5 text-center border-b border-gold-500/40">
+        <div class="inline-flex items-center justify-center w-14 h-14 rounded-full bg-gold-500/20 border border-gold-400 text-gold-400 mb-3">
+          <i class="fa-solid fa-scale-balanced text-2xl"></i>
+        </div>
+        <h2 class="font-corporate text-xl sm:text-2xl font-bold text-white tracking-wide">STATUTORY &amp; B2B TRADE VERIFICATION</h2>
+        <p class="text-gold-200 text-xs uppercase tracking-widest mt-1">COTPA 2003 &amp; National Tobacco Control Programme Compliance</p>
+      </div>
+      <div class="p-6 sm:p-8 space-y-4 text-sm text-slate-700">
+        <div class="bg-amber-50 border-l-4 border-amber-600 p-4 rounded-r-lg">
+          <p class="font-bold text-amber-900 mb-1"><i class="fa-solid fa-triangle-exclamation mr-1.5"></i>STRICT B2B CORPORATE INFORMATION PORTAL</p>
+          <p class="text-amber-800 text-xs leading-relaxed">
+            This portal belongs to <strong>M/s. GJ Global Agro Trade</strong> and serves strictly as a corporate compliance, agricultural procurement, and licensed B2B raw material supply information platform. No direct retail consumer sales or promotional advertising are conducted here.
+          </p>
+        </div>
+        <ul class="space-y-2 text-xs text-slate-600 bg-slate-50 p-4 rounded-xl border border-slate-200">
+          <li class="flex items-start gap-2">
+            <i class="fa-solid fa-circle-check text-forest-700 mt-0.5"></i>
+            <span>Under the Cigarettes and Other Tobacco Products Act (COTPA), 2003, direct and indirect advertisement of tobacco products is strictly prohibited.</span>
+          </li>
+          <li class="flex items-start gap-2">
+            <i class="fa-solid fa-circle-check text-forest-700 mt-0.5"></i>
+            <span>Sale or supply of tobacco products to minors (persons below 18 years of age) and within 100 yards of educational institutions is a punishable offense under Indian Law.</span>
+          </li>
+          <li class="flex items-start gap-2">
+            <i class="fa-solid fa-circle-check text-forest-700 mt-0.5"></i>
+            <span>Access is restricted exclusively to adults aged 18+ representing licensed manufacturers, wholesale dealers, or agricultural raw-leaf suppliers.</span>
+          </li>
+        </ul>
+        <div class="pt-2 flex flex-col sm:flex-row gap-3">
+          <button onclick="confirmAgeGate()" class="flex-1 bg-forest-800 hover:bg-forest-700 text-white font-semibold py-3.5 px-5 rounded-xl shadow-md transition flex items-center justify-center gap-2 cursor-pointer">
+            <i class="fa-solid fa-shield-check text-gold-400"></i>
+            <span>I Confirm 18+ &amp; B2B Trade Purpose</span>
+          </button>
+          <button onclick="declineAgeGate()" class="sm:w-auto bg-slate-100 hover:bg-slate-200 text-slate-700 font-medium py-3.5 px-5 rounded-xl transition text-xs cursor-pointer">
+            Exit Portal
+          </button>
+        </div>
+        <p id="ageDeclineMsg" class="hidden text-center text-xs text-red-600 font-semibold pt-1">
+          Access denied. You must be 18 years or older and accessing for lawful B2B corporate verification.
+        </p>
+      </div>
+    </div>
+  </div>
+
+  <!-- ===================================================================== -->
+  <!-- 2. TOP STATUTORY COMPLIANCE & CORPORATE UTILITY BAR                   -->
+  <!-- ===================================================================== -->
+  <div class="bg-forest-900 text-slate-200 text-[11px] sm:text-xs border-b border-gold-500/30">
+    <div class="max-w-7xl mx-auto px-4 py-2 flex flex-col md:flex-row items-center justify-between gap-2">
+      <div class="flex flex-wrap items-center justify-center md:justify-start gap-x-4 gap-y-1">
+        <span class="text-gold-400 font-semibold"><i class="fa-solid fa-ban mr-1"></i>18+ B2B TRADE ONLY</span>
+        <span class="hidden sm:inline text-slate-500">|</span>
+        <span>COTPA 2003 Compliant Corporate Portal (No Retail Sale / No Consumer Promotion)</span>
+      </div>
+      <div class="flex items-center gap-3">
+        <span class="hidden lg:inline text-slate-300">Tobacco Board Reg: <strong class="text-gold-300">TB/EXP.TOB. PR/2035/796</strong></span>
+        <button onclick="openDossierModal()" class="bg-gold-500/20 hover:bg-gold-500/30 text-gold-300 border border-gold-500/40 px-2.5 py-1 rounded-md font-medium transition cursor-pointer">
+          <i class="fa-solid fa-file-pdf mr-1"></i>Company Profile PDF
+        </button>
+        <button onclick="switchSection('admin')" class="bg-gold-500 hover:bg-gold-400 text-forest-900 px-3 py-1 rounded-md font-bold transition shadow-sm cursor-pointer">
+          <i class="fa-solid fa-lock mr-1"></i>Admin Panel
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <!-- ===================================================================== -->
+  <!-- 3. MAIN CORPORATE HEADER & NAVIGATION BAR                             -->
+  <!-- ===================================================================== -->
+  <header class="sticky top-0 z-40 bg-white/95 backdrop-blur-md border-b border-slate-200 shadow-sm">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6">
+      <div class="flex items-center justify-between h-20">
+        <!-- Brand Logo & Name -->
+        <a href="#home" onclick="switchSection('home'); return false;" class="flex items-center gap-3 group">
+          <div class="w-14 h-14 rounded-xl overflow-hidden border border-gold-500/40 bg-white shadow-sm flex items-center justify-center shrink-0">
+            <img src="assets/gj-logo-placeholder.svg" alt="GJ Global Agro Trade Logo" class="w-full h-full object-contain p-0.5" onerror="this.onerror=null; this.src='https://placehold.co/120x120/0f3923/c59b27?text=GJ';" />
+          </div>
+          <div>
+            <span class="font-corporate text-lg sm:text-xl font-extrabold text-forest-800 tracking-tight block leading-none group-hover:text-forest-700 transition">
+              GJ GLOBAL AGRO TRADE
+            </span>
+            <span class="text-[11px] font-semibold text-gold-600 uppercase tracking-wider block mt-1">
+              Raw Tobacco Sourcing • Processing • B2B Supply
+            </span>
+          </div>
+        </a>
+
+        <!-- Desktop Navigation Links -->
+        <nav class="hidden xl:flex items-center gap-1 text-sm font-medium">
+          <button onclick="switchSection('home')" data-nav="home" class="nav-btn px-3.5 py-2 rounded-lg text-forest-800 bg-forest-50 font-semibold transition cursor-pointer">Home</button>
+          <button onclick="switchSection('about')" data-nav="about" class="nav-btn px-3.5 py-2 rounded-lg text-slate-600 hover:text-forest-800 hover:bg-slate-50 transition cursor-pointer">About &amp; Leadership</button>
+          <button onclick="switchSection('materials')" data-nav="materials" class="nav-btn px-3.5 py-2 rounded-lg text-slate-600 hover:text-forest-800 hover:bg-slate-50 transition cursor-pointer">Raw Materials</button>
+          <button onclick="switchSection('network')" data-nav="network" class="nav-btn px-3.5 py-2 rounded-lg text-slate-600 hover:text-forest-800 hover:bg-slate-50 transition cursor-pointer">Supply Network</button>
+          <button onclick="switchSection('documents')" data-nav="documents" class="nav-btn px-3.5 py-2 rounded-lg text-slate-600 hover:text-forest-800 hover:bg-slate-50 transition cursor-pointer">Documents &amp; Compliance</button>
+          <button onclick="switchSection('enquiry')" data-nav="enquiry" class="ml-2 bg-forest-800 hover:bg-forest-700 text-white px-4 py-2.5 rounded-xl font-semibold shadow-sm transition cursor-pointer">
+            B2B Enquiry &amp; KYC
+          </button>
+        </nav>
+
+        <!-- Mobile Menu Button -->
+        <button onclick="toggleMobileMenu()" class="xl:hidden p-2.5 rounded-xl border border-slate-200 text-forest-800 hover:bg-slate-50 cursor-pointer" aria-label="Toggle Menu">
+          <i class="fa-solid fa-bars text-xl"></i>
+        </button>
+      </div>
+
+      <!-- Mobile Dropdown Navigation -->
+      <div id="mobileMenu" class="hidden xl:hidden pb-4 pt-2 border-t border-slate-100 space-y-1">
+        <button onclick="switchSection('home'); toggleMobileMenu()" class="block w-full text-left px-4 py-2.5 rounded-lg font-medium text-forest-800 bg-forest-50">Home</button>
+        <button onclick="switchSection('about'); toggleMobileMenu()" class="block w-full text-left px-4 py-2.5 rounded-lg font-medium text-slate-700 hover:bg-slate-50">About &amp; Leadership</button>
+        <button onclick="switchSection('materials'); toggleMobileMenu()" class="block w-full text-left px-4 py-2.5 rounded-lg font-medium text-slate-700 hover:bg-slate-50">Raw Materials &amp; Grades</button>
+        <button onclick="switchSection('network'); toggleMobileMenu()" class="block w-full text-left px-4 py-2.5 rounded-lg font-medium text-slate-700 hover:bg-slate-50">Supply Network &amp; Factory</button>
+        <button onclick="switchSection('documents'); toggleMobileMenu()" class="block w-full text-left px-4 py-2.5 rounded-lg font-medium text-slate-700 hover:bg-slate-50">Documents &amp; Compliance</button>
+        <button onclick="switchSection('enquiry'); toggleMobileMenu()" class="block w-full text-left px-4 py-2.5 rounded-lg font-semibold text-white bg-forest-800 mt-2">B2B Enquiry &amp; Dealer KYC</button>
+      </div>
+    </div>
+  </header>
+
+  <!-- Toast Notification Banner -->
+  <div id="toastBox" class="fixed bottom-5 right-5 z-50 hidden max-w-sm bg-forest-900 text-white border border-gold-500 px-5 py-4 rounded-xl shadow-2xl transition-all">
+    <div class="flex items-start gap-3">
+      <i class="fa-solid fa-circle-check text-gold-400 text-lg mt-0.5"></i>
+      <div>
+        <h4 id="toastTitle" class="font-bold text-sm text-gold-300">Notification</h4>
+        <p id="toastMessage" class="text-xs text-slate-200 mt-0.5"></p>
+      </div>
+    </div>
+  </div>
+
+  <!-- ===================================================================== -->
+  <!-- MAIN CONTENT VIEWS CONTAINER                                          -->
+  <!-- ===================================================================== -->
+  <main class="min-h-screen">
+
+    <!-- =================================================================== -->
+    <!-- VIEW 1: HOME (CORPORATE HERO, VERTICALS, WAREHOUSE & CREDENTIALS)   -->
+    <!-- =================================================================== -->
+    <section id="view-home" class="page-view">
+      <!-- Corporate Hero Banner -->
+      <div class="relative bg-gradient-to-br from-forest-900 via-forest-800 to-forest-900 text-white overflow-hidden border-b-4 border-gold-500">
+        <div class="absolute inset-0 opacity-10 bg-[radial-gradient(#c59b27_1px,transparent_1px)] [background-size:24px_24px]"></div>
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 py-14 lg:py-20 relative z-10">
+          <div class="grid lg:grid-cols-12 gap-10 items-center">
+            <!-- Left Hero Copy -->
+            <div class="lg:col-span-7 space-y-6">
+              <div class="inline-flex items-center gap-2 bg-white/10 border border-gold-400/40 px-3.5 py-1.5 rounded-full text-xs font-semibold text-gold-300 tracking-wider uppercase">
+                <i class="fa-solid fa-certificate text-gold-400"></i>
+                Tobacco Board Registered • ISO 9001 Quality System
+              </div>
+              <h1 class="font-corporate text-3xl sm:text-4xl lg:text-5xl font-extrabold leading-tight text-white">
+                GJ GLOBAL AGRO TRADE
+              </h1>
+              <p class="text-lg sm:text-xl text-gold-300 font-medium">
+                Lawful Tobacco Raw Material Sourcing, Primary Processing &amp; B2B Industrial Supply
+              </p>
+              <p class="text-slate-200 text-sm sm:text-base leading-relaxed max-w-2xl">
+                A dedicated corporate agricultural trading and processing enterprise operating from Uttar Pradesh. We procure cured raw tobacco leaf directly from the premier agricultural belts of <strong>Etah, Farrukhabad, and Awadh</strong>, process and grade bulk inventory at our <strong>Etah District Material Factory</strong>, and supply licensed <strong>Cigarette, Khaini, and Bidi</strong> manufacturing enterprises across India and authorized export markets.
+              </p>
+              <div class="flex flex-wrap gap-3 pt-2">
+                <button onclick="switchSection('enquiry')" class="bg-gold-500 hover:bg-gold-400 text-forest-900 font-bold px-6 py-3.5 rounded-xl shadow-lg transition flex items-center gap-2 cursor-pointer">
+                  <i class="fa-solid fa-handshake"></i>
+                  <span>Submit B2B Trade Enquiry</span>
+                </button>
+                <button onclick="switchSection('materials')" class="bg-white/10 hover:bg-white/20 text-white border border-white/25 font-semibold px-6 py-3.5 rounded-xl transition flex items-center gap-2 cursor-pointer">
+                  <i class="fa-solid fa-boxes-stacked text-gold-400"></i>
+                  <span>Raw Material Portfolio</span>
+                </button>
+                <button onclick="switchSection('documents')" class="bg-forest-900/70 hover:bg-forest-900 text-gold-300 border border-gold-500/40 font-medium px-5 py-3.5 rounded-xl transition flex items-center gap-2 cursor-pointer">
+                  <i class="fa-solid fa-file-shield"></i>
+                  <span>Statutory Compliance</span>
+                </button>
+              </div>
+              <!-- Key Statutory Badges -->
+              <div class="grid grid-cols-2 sm:grid-cols-4 gap-3 pt-4 border-t border-white/15 text-xs">
+                <div>
+                  <span class="text-slate-400 block">Tobacco Board Reg.</span>
+                  <strong class="text-gold-300 font-mono">TB/EXP.TOB. PR/2035/796</strong>
+                </div>
+                <div>
+                  <span class="text-slate-400 block">Corporate PAN</span>
+                  <strong class="text-white font-mono">IYMPK1290Q</strong>
+                </div>
+                <div>
+                  <span class="text-slate-400 block">Processing Unit</span>
+                  <strong class="text-white">Etah District, U.P.</strong>
+                </div>
+                <div>
+                  <span class="text-slate-400 block">License Validity</span>
+                  <strong class="text-emerald-300">Valid till 20/09/2031</strong>
+                </div>
+              </div>
+            </div>
+
+            <!-- Right Hero Visual Card (Official Corporate Emblem & Warehouse Snapshot) -->
+            <div class="lg:col-span-5">
+              <div class="bg-white rounded-2xl p-4 sm:p-5 shadow-2xl border-2 border-gold-500/60 text-slate-800">
+                <div class="rounded-xl overflow-hidden border border-slate-200 bg-white mb-4">
+                  <img src="assets/gj-logo-placeholder.svg" alt="GJ Global Agro Trade Official Corporate Brand Identity" class="w-full h-56 sm:h-64 object-contain bg-[#fcfaf5]" onerror="this.onerror=null; this.src='https://placehold.co/600x320/0f3923/c59b27?text=GJ+Global+Agro+Trade';" />
+                </div>
+                <div class="flex items-center justify-between bg-forest-50 px-4 py-3 rounded-xl border border-forest-100">
+                  <div>
+                    <p class="text-xs font-bold text-forest-800 uppercase tracking-wider">Authorized B2B Operations</p>
+                    <p class="text-xs text-slate-600 mt-0.5">Sourcing • Grading • Wholesale • Export Supply</p>
+                  </div>
+                  <span class="inline-flex items-center gap-1.5 bg-forest-800 text-gold-300 text-xs font-bold px-3 py-1.5 rounded-lg">
+                    <i class="fa-solid fa-check-circle"></i> Verified Entity
+                  </span>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Core B2B Industrial Supply Verticals -->
+      <div class="max-w-7xl mx-auto px-4 sm:px-6 py-16">
+        <div class="text-center max-w-3xl mx-auto mb-12">
+          <span class="text-xs font-bold uppercase tracking-widest text-gold-600">Industrial Raw Material Supply Chain</span>
+          <h2 class="font-corporate text-2xl sm:text-3xl font-bold text-forest-800 mt-1">Core B2B Manufacturing Supply Verticals</h2>
+          <p class="text-sm text-slate-600 mt-3">
+            We operate strictly in the upstream agricultural procurement, primary factory processing, and bulk raw-material distribution segment for licensed manufacturing units.
+          </p>
+        </div>
+
+        <div class="grid md:grid-cols-3 gap-6">
+          <!-- Vertical 1: Cigarette Companies -->
+          <div class="bg-white rounded-2xl p-6 border border-slate-200 shadow-sm hover:shadow-md hover:border-gold-500/50 transition">
+            <div class="w-12 h-12 rounded-xl bg-forest-800 text-gold-400 flex items-center justify-center text-xl mb-4">
+              <i class="fa-solid fa-industry"></i>
+            </div>
+            <h3 class="text-lg font-bold text-forest-800">Cigarette Manufacturing Supply</h3>
+            <p class="text-xs font-semibold text-gold-600 uppercase tracking-wider mt-1">Graded Virginia &amp; Red Cured Leaf</p>
+            <p class="text-sm text-slate-600 mt-3 leading-relaxed">
+              Bulk procurement, moisture-controlled conditioning, and precision lamina grading of cured tobacco leaves tailored to the specifications of licensed cigarette manufacturing companies and registered exporters.
+            </p>
+            <div class="mt-4 pt-4 border-t border-slate-100 flex items-center justify-between text-xs">
+              <span class="text-slate-500">Covered under Form-14 Reg.</span>
+              <button onclick="prefillEnquiry('Cigarette Manufacturing Supply')" class="text-forest-800 font-bold hover:text-gold-600 cursor-pointer">Enquire Bulk <i class="fa-solid fa-arrow-right ml-1"></i></button>
+            </div>
+          </div>
+
+          <!-- Vertical 2: Khaini Manufacturing -->
+          <div class="bg-white rounded-2xl p-6 border border-slate-200 shadow-sm hover:shadow-md hover:border-gold-500/50 transition">
+            <div class="w-12 h-12 rounded-xl bg-forest-800 text-gold-400 flex items-center justify-center text-xl mb-4">
+              <i class="fa-solid fa-layer-group"></i>
+            </div>
+            <h3 class="text-lg font-bold text-forest-800">Khaini Manufacturing Raw Material</h3>
+            <p class="text-xs font-semibold text-gold-600 uppercase tracking-wider mt-1">Cut Patti, Flakes &amp; Aromatic Leaf</p>
+            <p class="text-sm text-slate-600 mt-3 leading-relaxed">
+              Sourcing high-nicotine, rich-texture leaf varieties from Farrukhabad and Awadh belts, processed into uniform cut patti and sun-cured flakes for licensed khaini and chewing tobacco processors.
+            </p>
+            <div class="mt-4 pt-4 border-t border-slate-100 flex items-center justify-between text-xs">
+              <span class="text-slate-500">Bulk Sack &amp; Bale Dispatch</span>
+              <button onclick="prefillEnquiry('Khaini Manufacturing Raw Material')" class="text-forest-800 font-bold hover:text-gold-600 cursor-pointer">Enquire Bulk <i class="fa-solid fa-arrow-right ml-1"></i></button>
+            </div>
+          </div>
+
+          <!-- Vertical 3: Bidi Manufacturing -->
+          <div class="bg-white rounded-2xl p-6 border border-slate-200 shadow-sm hover:shadow-md hover:border-gold-500/50 transition">
+            <div class="w-12 h-12 rounded-xl bg-forest-800 text-gold-400 flex items-center justify-center text-xl mb-4">
+              <i class="fa-solid fa-seedling"></i>
+            </div>
+            <h3 class="text-lg font-bold text-forest-800">Bidi Manufacturing Raw Material</h3>
+            <p class="text-xs font-semibold text-gold-600 uppercase tracking-wider mt-1">Processed Bidi Patti &amp; Granulated Leaf</p>
+            <p class="text-sm text-slate-600 mt-3 leading-relaxed">
+              Cleaned, de-stemmed, and sieve-graded bidi patti in standardized mesh sizes, ensuring consistent burn quality and bulk wholesale reliability for regional and national bidi manufacturers.
+            </p>
+            <div class="mt-4 pt-4 border-t border-slate-100 flex items-center justify-between text-xs">
+              <span class="text-slate-500">Etah Factory Graded</span>
+              <button onclick="prefillEnquiry('Bidi Manufacturing Raw Material')" class="text-forest-800 font-bold hover:text-gold-600 cursor-pointer">Enquire Bulk <i class="fa-solid fa-arrow-right ml-1"></i></button>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Etah District Material Factory & Central Warehouse Showcase -->
+      <div class="bg-forest-50 border-y border-forest-100 py-16">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6">
+          <div class="grid lg:grid-cols-12 gap-8 items-center">
+            <div class="lg:col-span-6">
+              <div class="rounded-2xl overflow-hidden shadow-xl border-2 border-gold-500/40 bg-white">
+                <img src="assets/factory-etah-1.webp" alt="GJ Global Agro Trade Central Warehouse & Bulk Tobacco Bales in Etah District, UP" class="w-full h-72 sm:h-96 object-cover" onerror="this.onerror=null; this.src='https://placehold.co/800x500/0f3923/ffffff?text=Etah+District+Warehouse+%26+Factory';" />
+                <div class="bg-forest-900 text-white px-5 py-3 flex items-center justify-between text-xs">
+                  <span><i class="fa-solid fa-warehouse text-gold-400 mr-1.5"></i>Central Storage &amp; Grading Facility — Etah District, Uttar Pradesh</span>
+                  <span class="text-gold-300 font-semibold">High-Capacity Baled Storage</span>
+                </div>
+              </div>
+            </div>
+            <div class="lg:col-span-6 space-y-5">
+              <span class="text-xs font-bold uppercase tracking-widest text-gold-600">Infrastructure &amp; Primary Processing</span>
+              <h2 class="font-corporate text-2xl sm:text-3xl font-bold text-forest-800">
+                Etah District Material Factory &amp; Wholesale Warehouse
+              </h2>
+              <p class="text-sm text-slate-700 leading-relaxed">
+                Strategically located in the heart of Uttar Pradesh's tobacco-producing belt, our <strong>Etah District Material Factory</strong> handles end-to-end post-harvest aggregation, leaf sorting, threshing, moisture stabilization, and high-density bale packaging.
+              </p>
+              <div class="grid sm:grid-cols-2 gap-4 pt-2">
+                <div class="bg-white p-4 rounded-xl border border-slate-200">
+                  <h4 class="font-bold text-forest-800 text-sm flex items-center gap-2">
+                    <i class="fa-solid fa-map-location-dot text-gold-600"></i> Direct Farm Procurement
+                  </h4>
+                  <p class="text-xs text-slate-600 mt-1">Direct raw leaf purchasing from <strong>Etah, Farrukhabad, and Awadh (U.P.)</strong> farming clusters.</p>
+                </div>
+                <div class="bg-white p-4 rounded-xl border border-slate-200">
+                  <h4 class="font-bold text-forest-800 text-sm flex items-center gap-2">
+                    <i class="fa-solid fa-gears text-gold-600"></i> Factory Grading &amp; Cutting
+                  </h4>
+                  <p class="text-xs text-slate-600 mt-1">Dedicated lines for whole leaf bundles, cut khaini patti, bidi patti, and lamina.</p>
+                </div>
+                <div class="bg-white p-4 rounded-xl border border-slate-200">
+                  <h4 class="font-bold text-forest-800 text-sm flex items-center gap-2">
+                    <i class="fa-solid fa-boxes-packing text-gold-600"></i> Bulk Baled Warehousing
+                  </h4>
+                  <p class="text-xs text-slate-600 mt-1">Ventilated industrial warehouse protecting aroma, color, and leaf integrity year-round.</p>
+                </div>
+                <div class="bg-white p-4 rounded-xl border border-slate-200">
+                  <h4 class="font-bold text-forest-800 text-sm flex items-center gap-2">
+                    <i class="fa-solid fa-truck-fast text-gold-600"></i> Pan-India B2B Logistics
+                  </h4>
+                  <p class="text-xs text-slate-600 mt-1">Compliant e-Way Bill &amp; GST invoiced dispatch to licensed factories across India.</p>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Quick Corporate & Leadership Strip -->
+      <div class="max-w-7xl mx-auto px-4 sm:px-6 py-14">
+        <div class="bg-white rounded-2xl border border-slate-200 p-6 sm:p-8 shadow-sm flex flex-col lg:flex-row items-center justify-between gap-6">
+          <div class="space-y-2 text-center lg:text-left">
+            <h3 class="font-corporate text-xl font-bold text-forest-800">Direct Corporate &amp; Trade Desk Contacts</h3>
+            <p class="text-xs sm:text-sm text-slate-600">Connect directly with our leadership and operations desk for bulk contracts, factory visits, or supplier onboarding.</p>
+          </div>
+          <div class="grid sm:grid-cols-3 gap-4 w-full lg:w-auto">
+            <a href="tel:+918890046180" class="bg-forest-50 hover:bg-forest-100 border border-forest-200 px-4 py-3 rounded-xl transition">
+              <span class="text-[11px] font-bold uppercase text-gold-700 block">Founder • Jugal Kishor</span>
+              <span class="text-sm font-bold text-forest-900 mt-0.5 block"><i class="fa-solid fa-phone mr-1.5 text-forest-700"></i>+91 8890046180</span>
+            </a>
+            <a href="tel:+917296920057" class="bg-forest-50 hover:bg-forest-100 border border-forest-200 px-4 py-3 rounded-xl transition">
+              <span class="text-[11px] font-bold uppercase text-gold-700 block">Director • Gagandeep Kaur</span>
+              <span class="text-sm font-bold text-forest-900 mt-0.5 block"><i class="fa-solid fa-phone mr-1.5 text-forest-700"></i>+91 7296920057</span>
+            </a>
+            <a href="tel:+917876890008" class="bg-forest-50 hover:bg-forest-100 border border-forest-200 px-4 py-3 rounded-xl transition">
+              <span class="text-[11px] font-bold uppercase text-gold-700 block">Management Team Desk</span>
+              <span class="text-sm font-bold text-forest-900 mt-0.5 block"><i class="fa-solid fa-headset mr-1.5 text-forest-700"></i>+91 7876890008</span>
+            </a>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- =================================================================== -->
+    <!-- VIEW 2: ABOUT US & CORPORATE LEADERSHIP                             -->
+    <!-- =================================================================== -->
+    <section id="view-about" class="page-view hidden py-12 sm:py-16">
+      <div class="max-w-7xl mx-auto px-4 sm:px-6 space-y-12">
+        <!-- Header -->
+        <div class="bg-forest-800 text-white rounded-2xl p-8 sm:p-10 border-b-4 border-gold-500">
+          <span class="text-xs font-bold uppercase tracking-widest text-gold-400">Corporate Profile &amp; Governance</span>
+          <h1 class="font-corporate text-2xl sm:text-4xl font-bold mt-2">About GJ Global Agro Trade</h1>
+          <p class="text-slate-200 text-sm sm:text-base max-w-3xl mt-3 leading-relaxed">
+            Established with a commitment to transparent agricultural sourcing, regulatory compliance, and consistent industrial grading, GJ Global Agro Trade bridges tobacco growers in Uttar Pradesh with licensed cigarette, khaini, and bidi manufacturers.
+          </p>
+        </div>
+
+        <!-- Two Column Mission & Operations -->
+        <div class="grid lg:grid-cols-2 gap-8">
+          <div class="bg-white rounded-2xl p-6 sm:p-8 border border-slate-200 shadow-sm space-y-4">
+            <h2 class="font-corporate text-xl font-bold text-forest-800 border-b border-slate-100 pb-3">
+              Our Business Operations &amp; Scope
+            </h2>
+            <p class="text-sm text-slate-600 leading-relaxed">
+              GJ Global Agro Trade is engaged strictly in lawful B2B business activities relating to the procurement, primary factory processing, warehousing, wholesale trading, and authorized export supply of raw tobacco leaf and processed tobacco intermediates.
+            </p>
+            <ul class="space-y-3 text-sm text-slate-700 pt-2">
+              <li class="flex items-start gap-3">
+                <span class="w-6 h-6 rounded-full bg-forest-100 text-forest-800 flex items-center justify-center text-xs font-bold shrink-0 mt-0.5">1</span>
+                <span><strong>Raw Material Sourcing:</strong> Direct procurement from farmers and village-level aggregators across Etah, Farrukhabad, and Awadh regions of Uttar Pradesh.</span>
+              </li>
+              <li class="flex items-start gap-3">
+                <span class="w-6 h-6 rounded-full bg-forest-100 text-forest-800 flex items-center justify-center text-xs font-bold shrink-0 mt-0.5">2</span>
+                <span><strong>Factory Processing &amp; Grading:</strong> Cleaning, stem separation, cutting, and moisture standardization at our Etah District Material Factory.</span>
+              </li>
+              <li class="flex items-start gap-3">
+                <span class="w-6 h-6 rounded-full bg-forest-100 text-forest-800 flex items-center justify-center text-xs font-bold shrink-0 mt-0.5">3</span>
+                <span><strong>Wholesale &amp; Industrial Supply:</strong> Bulk supply to licensed cigarette manufacturers, khaini producers, bidi factories, and verified wholesale dealers.</span>
+              </li>
+              <li class="flex items-start gap-3">
+                <span class="w-6 h-6 rounded-full bg-forest-100 text-forest-800 flex items-center justify-center text-xs font-bold shrink-0 mt-0.5">4</span>
+                <span><strong>Export &amp; Compliance:</strong> Registered with the Tobacco Board (Govt. of India) under Registration No. <strong>TB/EXP.TOB. PR/2035/796</strong>.</span>
+              </li>
+            </ul>
+          </div>
+
+          <div class="bg-white rounded-2xl p-6 sm:p-8 border border-slate-200 shadow-sm space-y-4">
+            <h2 class="font-corporate text-xl font-bold text-forest-800 border-b border-slate-100 pb-3">
+              Corporate Identifiers &amp; Facility Summary
+            </h2>
+            <div class="divide-y divide-slate-100 text-sm">
+              <div class="py-3 flex justify-between gap-4">
+                <span class="text-slate-500">Legal Entity Name</span>
+                <span class="font-bold text-forest-900 text-right">M/s. GJ Global Agro Trade</span>
+              </div>
+              <div class="py-3 flex justify-between gap-4">
+                <span class="text-slate-500">Processing &amp; Warehouse Hub</span>
+                <span class="font-semibold text-slate-800 text-right">Etah District Material Factory, Uttar Pradesh</span>
+              </div>
+              <div class="py-3 flex justify-between gap-4">
+                <span class="text-slate-500">Primary Procurement Belts</span>
+                <span class="font-semibold text-slate-800 text-right">Etah, Farrukhabad &amp; Awadh (U.P.)</span>
+              </div>
+              <div class="py-3 flex justify-between gap-4">
+                <span class="text-slate-500">Permanent Account Number (PAN)</span>
+                <span class="font-mono font-bold text-forest-800 text-right">IYMPK1290Q</span>
+              </div>
+              <div class="py-3 flex justify-between gap-4">
+                <span class="text-slate-500">GSTIN Registration</span>
+                <span class="font-mono font-semibold text-slate-800 text-right dyn-gstin">09IYMPK1290Q1Z5 (UP Active)</span>
+              </div>
+              <div class="py-3 flex justify-between gap-4">
+                <span class="text-slate-500">Tobacco Board Reg. No.</span>
+                <span class="font-mono font-bold text-forest-800 text-right">TB/EXP.TOB. PR/2035/796</span>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Leadership & Management Team Cards -->
+        <div>
+          <div class="mb-6">
+            <span class="text-xs font-bold uppercase tracking-widest text-gold-600">Executive Leadership</span>
+            <h2 class="font-corporate text-2xl font-bold text-forest-800 mt-1">Promoters &amp; Management Team</h2>
+          </div>
+          <div class="grid md:grid-cols-3 gap-6">
+            <!-- Founder -->
+            <div class="bg-white rounded-2xl p-6 border-2 border-gold-500/40 shadow-sm relative overflow-hidden">
+              <div class="w-14 h-14 rounded-2xl bg-forest-800 text-gold-400 flex items-center justify-center text-2xl font-corporate font-bold mb-4">
+                JK
+              </div>
+              <span class="inline-block bg-gold-100 text-gold-700 text-[11px] font-bold px-2.5 py-0.5 rounded-md uppercase">Founder &amp; Proprietor</span>
+              <h3 class="text-xl font-bold text-forest-900 mt-2">Jugal Kishor</h3>
+              <p class="text-xs text-slate-600 mt-2 leading-relaxed">
+                Spearheads raw leaf procurement strategy across Etah, Farrukhabad, and Awadh belts, quality grading benchmarks, and institutional B2B buyer relationships.
+              </p>
+              <div class="mt-5 pt-4 border-t border-slate-100 flex items-center justify-between">
+                <a href="tel:+918890046180" class="text-sm font-bold text-forest-800 hover:text-gold-600">
+                  <i class="fa-solid fa-phone mr-1.5 text-gold-600"></i>+91 8890046180
+                </a>
+                <button onclick="prefillEnquiry('Direct Executive Consultation - Jugal Kishor')" class="text-xs bg-forest-50 hover:bg-forest-100 text-forest-800 font-semibold px-3 py-1.5 rounded-lg cursor-pointer">
+                  Message
+                </button>
+              </div>
+            </div>
+
+            <!-- Director -->
+            <div class="bg-white rounded-2xl p-6 border-2 border-gold-500/40 shadow-sm relative overflow-hidden">
+              <div class="w-14 h-14 rounded-2xl bg-forest-800 text-gold-400 flex items-center justify-center text-2xl font-corporate font-bold mb-4">
+                GK
+              </div>
+              <span class="inline-block bg-gold-100 text-gold-700 text-[11px] font-bold px-2.5 py-0.5 rounded-md uppercase">Director</span>
+              <h3 class="text-xl font-bold text-forest-900 mt-2">Gagandeep Kaur</h3>
+              <p class="text-xs text-slate-600 mt-2 leading-relaxed">
+                Oversees corporate governance, Tobacco Board &amp; GST statutory compliance, dealer KYC verification, and financial administration.
+              </p>
+              <div class="mt-5 pt-4 border-t border-slate-100 flex items-center justify-between">
+                <a href="tel:+917296920057" class="text-sm font-bold text-forest-800 hover:text-gold-600">
+                  <i class="fa-solid fa-phone mr-1.5 text-gold-600"></i>+91 7296920057
+                </a>
+                <button onclick="prefillEnquiry('Corporate & Compliance Desk - Gagandeep Kaur')" class="text-xs bg-forest-50 hover:bg-forest-100 text-forest-800 font-semibold px-3 py-1.5 rounded-lg cursor-pointer">
+                  Message
+                </button>
+              </div>
+            </div>
+
+            <!-- Management Team -->
+            <div class="bg-white rounded-2xl p-6 border border-slate-200 shadow-sm relative overflow-hidden">
+              <div class="w-14 h-14 rounded-2xl bg-forest-700 text-white flex items-center justify-center text-xl mb-4">
+                <i class="fa-solid fa-users-gear"></i>
+              </div>
+              <span class="inline-block bg-forest-100 text-forest-800 text-[11px] font-bold px-2.5 py-0.5 rounded-md uppercase">Operations &amp; Dispatch</span>
+              <h3 class="text-xl font-bold text-forest-900 mt-2">Management Team Desk</h3>
+              <p class="text-xs text-slate-600 mt-2 leading-relaxed">
+                Dedicated coordination desk for Etah factory dispatch schedules, sample specification requests, warehouse stock updates, and transporter logistics.
+              </p>
+              <div class="mt-5 pt-4 border-t border-slate-100 flex items-center justify-between">
+                <a href="tel:+917876890008" class="text-sm font-bold text-forest-800 hover:text-gold-600">
+                  <i class="fa-solid fa-phone mr-1.5 text-gold-600"></i>+91 7876890008
+                </a>
+                <button onclick="prefillEnquiry('Operations & Logistics Desk')" class="text-xs bg-forest-50 hover:bg-forest-100 text-forest-800 font-semibold px-3 py-1.5 rounded-lg cursor-pointer">
+                  Contact Desk
+                </button>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- =================================================================== -->
+    <!-- VIEW 3: RAW MATERIALS & INDUSTRIAL GRADES PORTFOLIO                 -->
+    <!-- =================================================================== -->
+    <section id="view-materials" class="page-view hidden py-12 sm:py-16">
+      <div class="max-w-7xl mx-auto px-4 sm:px-6 space-y-10">
+        <!-- Section Banner -->
+        <div class="flex flex-col md:flex-row md:items-end justify-between gap-4 border-b border-slate-200 pb-6">
+          <div>
+            <span class="text-xs font-bold uppercase tracking-widest text-gold-600">B2B Raw Material Specifications</span>
+            <h1 class="font-corporate text-2xl sm:text-4xl font-bold text-forest-800 mt-1">Processed &amp; Raw Tobacco Grades</h1>
+            <p class="text-sm text-slate-600 mt-2 max-w-2xl">
+              Permitted agricultural tobacco raw materials graded at our Etah District Material Factory. Supplied strictly in bulk B2B lots to licensed manufacturers and registered dealers.
+            </p>
+          </div>
+          <!-- Category Filter Pills -->
+          <div class="flex flex-wrap gap-2">
+            <button onclick="filterMaterials('all')" class="mat-filter bg-forest-800 text-white text-xs font-semibold px-3.5 py-2 rounded-lg cursor-pointer">All Grades (6)</button>
+            <button onclick="filterMaterials('cigarette')" class="mat-filter bg-white border border-slate-200 text-slate-700 hover:bg-slate-50 text-xs font-semibold px-3.5 py-2 rounded-lg cursor-pointer">Cigarette Supply</button>
+            <button onclick="filterMaterials('khaini')" class="mat-filter bg-white border border-slate-200 text-slate-700 hover:bg-slate-50 text-xs font-semibold px-3.5 py-2 rounded-lg cursor-pointer">Khaini Grade</button>
+            <button onclick="filterMaterials('bidi')" class="mat-filter bg-white border border-slate-200 text-slate-700 hover:bg-slate-50 text-xs font-semibold px-3.5 py-2 rounded-lg cursor-pointer">Bidi Patti</button>
+          </div>
+        </div>
+
+        <!-- 6 Raw Material Cards Grid (Using ALL 6 Exact Uploaded Raw Material Images) -->
+        <div id="materialsGrid" class="grid md:grid-cols-2 lg:grid-cols-3 gap-7">
+          <!-- Item 1: assets/raw-leaf-bundles.webp -->
+          <div data-cat="cigarette" class="material-card bg-white rounded-2xl border border-slate-200 overflow-hidden shadow-sm hover:shadow-lg transition flex flex-col">
+            <div class="relative h-56 bg-slate-100 overflow-hidden border-b border-slate-100">
+              <img src="assets/raw-leaf-bundles.webp" alt="Red & Virginia Cured Tobacco Leaf Bundles" class="w-full h-full object-cover" onerror="this.onerror=null; this.src='https://placehold.co/600x400/164e32/ffffff?text=Red+Cured+Tobacco+Leaf';" />
+              <span class="absolute top-3 left-3 bg-forest-900/90 text-gold-300 text-[11px] font-bold px-3 py-1 rounded-md">
+                CIGARETTE &amp; EXPORT GRADE
+              </span>
+            </div>
+            <div class="p-6 flex-1 flex flex-col justify-between space-y-4">
+              <div>
+                <h3 class="text-lg font-bold text-forest-900">Red / Flue-Cured Virginia Leaf Bundles</h3>
+                <p class="text-xs text-slate-500 mt-1">Origin: Etah &amp; Farrukhabad Procurement Belts, U.P.</p>
+                <p class="text-sm text-slate-600 mt-3 leading-relaxed">
+                  Hand-selected, tied whole cured red-gold tobacco leaf hands with low stem ratio and balanced sugar-nicotine profile, engineered for cigarette manufacturing companies and export lots.
+                </p>
+                <div class="mt-4 bg-slate-50 p-3 rounded-xl text-xs space-y-1.5 border border-slate-100">
+                  <div class="flex justify-between"><span class="text-slate-500">Form:</span><span class="font-semibold text-slate-800">Tied Whole Leaf Hands / Bales</span></div>
+                  <div class="flex justify-between"><span class="text-slate-500">Target Industry:</span><span class="font-semibold text-forest-800">Cigarette Manufacturers</span></div>
+                  <div class="flex justify-between"><span class="text-slate-500">Packaging:</span><span class="font-semibold text-slate-800">Jute / HDPE Compressed Bales</span></div>
+                </div>
+              </div>
+              <button onclick="prefillEnquiry('Red / Virginia Cured Leaf Bundles (Cigarette Supply)')" class="w-full bg-forest-800 hover:bg-forest-700 text-white text-xs font-bold py-3 rounded-xl transition cursor-pointer">
+                Request B2B Specification &amp; Quote
+              </button>
+            </div>
+          </div>
+
+          <!-- Item 2: assets/raw-tobacco-lamina.webp -->
+          <div data-cat="cigarette khaini" class="material-card bg-white rounded-2xl border border-slate-200 overflow-hidden shadow-sm hover:shadow-lg transition flex flex-col">
+            <div class="relative h-56 bg-slate-100 overflow-hidden border-b border-slate-100">
+              <img src="assets/bidi-patti.webp" alt="Graded Whole Leaf Tobacco Bundles" class="w-full h-full object-cover" onerror="this.onerror=null; this.src='https://placehold.co/600x400/164e32/ffffff?text=Whole+Leaf+Tobacco+Bundles';" />
+              <span class="absolute top-3 left-3 bg-forest-900/90 text-gold-300 text-[11px] font-bold px-3 py-1 rounded-md">
+                PRIMARY WHOLE LEAF
+              </span>
+            </div>
+            <div class="p-6 flex-1 flex flex-col justify-between space-y-4">
+              <div>
+                <h3 class="text-lg font-bold text-forest-900">Sun &amp; Air-Cured Whole Leaf Bundles</h3>
+                <p class="text-xs text-slate-500 mt-1">Origin: Awadh &amp; Etah Farming Clusters, U.P.</p>
+                <p class="text-sm text-slate-600 mt-3 leading-relaxed">
+                  Naturally cured intact tobacco leaves sorted by leaf length, body thickness, and color uniformity at our Etah District Material Factory for secondary re-drying and blending plants.
+                </p>
+                <div class="mt-4 bg-slate-50 p-3 rounded-xl text-xs space-y-1.5 border border-slate-100">
+                  <div class="flex justify-between"><span class="text-slate-500">Form:</span><span class="font-semibold text-slate-800">Sorted Whole Leaf Bundles</span></div>
+                  <div class="flex justify-between"><span class="text-slate-500">Target Industry:</span><span class="font-semibold text-forest-800">Cigarette &amp; Chewing Processors</span></div>
+                  <div class="flex justify-between"><span class="text-slate-500">Moisture Spec:</span><span class="font-semibold text-slate-800">11% – 13% Controlled</span></div>
+                </div>
+              </div>
+              <button onclick="prefillEnquiry('Sun & Air-Cured Whole Leaf Bundles')" class="w-full bg-forest-800 hover:bg-forest-700 text-white text-xs font-bold py-3 rounded-xl transition cursor-pointer">
+                Request B2B Specification &amp; Quote
+              </button>
+            </div>
+          </div>
+
+          <!-- Item 3: assets/processed-leaf-flakes.webp -->
+          <div data-cat="khaini" class="material-card bg-white rounded-2xl border border-slate-200 overflow-hidden shadow-sm hover:shadow-lg transition flex flex-col">
+            <div class="relative h-56 bg-slate-100 overflow-hidden border-b border-slate-100">
+              <img src="assets/processed-leaf-flakes.webp" alt="Khaini Patti & Cut Tobacco Flakes" class="w-full h-full object-cover" onerror="this.onerror=null; this.src='https://placehold.co/600x400/164e32/ffffff?text=Khaini+Patti+Flakes';" />
+              <span class="absolute top-3 left-3 bg-gold-600 text-white text-[11px] font-bold px-3 py-1 rounded-md">
+                KHAINI MANUFACTURING GRADE
+              </span>
+            </div>
+            <div class="p-6 flex-1 flex flex-col justify-between space-y-4">
+              <div>
+                <h3 class="text-lg font-bold text-forest-900">Processed Khaini Patti &amp; Cut Flakes</h3>
+                <p class="text-xs text-slate-500 mt-1">Processed at: Etah District Material Factory</p>
+                <p class="text-sm text-slate-600 mt-3 leading-relaxed">
+                  Precision-cut golden-brown tobacco flakes (Kandi / Khaini Patti) featuring high natural pungency and clean stalk removal, ready for licensed khaini manufacturing units.
+                </p>
+                <div class="mt-4 bg-slate-50 p-3 rounded-xl text-xs space-y-1.5 border border-slate-100">
+                  <div class="flex justify-between"><span class="text-slate-500">Form:</span><span class="font-semibold text-slate-800">Uniform Cut Flakes / Patti</span></div>
+                  <div class="flex justify-between"><span class="text-slate-500">Target Industry:</span><span class="font-semibold text-forest-800">Khaini Manufacturers</span></div>
+                  <div class="flex justify-between"><span class="text-slate-500">Packaging:</span><span class="font-semibold text-slate-800">40 kg / 50 kg Moisture-Lock Bags</span></div>
+                </div>
+              </div>
+              <button onclick="prefillEnquiry('Processed Khaini Patti & Cut Flakes')" class="w-full bg-forest-800 hover:bg-forest-700 text-white text-xs font-bold py-3 rounded-xl transition cursor-pointer">
+                Request B2B Specification &amp; Quote
+              </button>
+            </div>
+          </div>
+
+          <!-- Item 4: assets/bidi-patti.webp -->
+          <div data-cat="bidi" class="material-card bg-white rounded-2xl border border-slate-200 overflow-hidden shadow-sm hover:shadow-lg transition flex flex-col">
+            <div class="relative h-56 bg-slate-100 overflow-hidden border-b border-slate-100">
+              <img src="assets/processed-leaf-flakes.webp" alt="Processed Bidi Patti Raw Material" class="w-full h-full object-cover" onerror="this.onerror=null; this.src='https://placehold.co/600x400/164e32/ffffff?text=Processed+Bidi+Patti';" />
+              <span class="absolute top-3 left-3 bg-amber-700 text-white text-[11px] font-bold px-3 py-1 rounded-md">
+                BIDI MANUFACTURING GRADE
+              </span>
+            </div>
+            <div class="p-6 flex-1 flex flex-col justify-between space-y-4">
+              <div>
+                <h3 class="text-lg font-bold text-forest-900">Graded Bidi Patti (Sieve-Cleaned Leaf)</h3>
+                <p class="text-xs text-slate-500 mt-1">Processed at: Etah District Material Factory</p>
+                <p class="text-sm text-slate-600 mt-3 leading-relaxed">
+                  De-veined, crushed, and double-sieved bidi patti with consistent granule size and rich aroma, supplied in wholesale bulk to licensed bidi rolling factories across India.
+                </p>
+                <div class="mt-4 bg-slate-50 p-3 rounded-xl text-xs space-y-1.5 border border-slate-100">
+                  <div class="flex justify-between"><span class="text-slate-500">Form:</span><span class="font-semibold text-slate-800">Granulated Bidi Patti (No. 4 / No. 6)</span></div>
+                  <div class="flex justify-between"><span class="text-slate-500">Target Industry:</span><span class="font-semibold text-forest-800">Bidi Manufacturing Units</span></div>
+                  <div class="flex justify-between"><span class="text-slate-500">Purity:</span><span class="font-semibold text-slate-800">99% Stem &amp; Foreign Matter Free</span></div>
+                </div>
+              </div>
+              <button onclick="prefillEnquiry('Graded Bidi Patti (Bidi Manufacturing Supply)')" class="w-full bg-forest-800 hover:bg-forest-700 text-white text-xs font-bold py-3 rounded-xl transition cursor-pointer">
+                Request B2B Specification &amp; Quote
+              </button>
+            </div>
+          </div>
+
+          <!-- Item 5: assets/raw-tobacco-lamina.webp -->
+          <div data-cat="cigarette khaini" class="material-card bg-white rounded-2xl border border-slate-200 overflow-hidden shadow-sm hover:shadow-lg transition flex flex-col">
+            <div class="relative h-56 bg-slate-100 overflow-hidden border-b border-slate-100">
+              <img src="assets/raw-tobacco-lamina.webp" alt="Threshed Raw Tobacco Lamina" class="w-full h-full object-cover" onerror="this.onerror=null; this.src='https://placehold.co/600x400/164e32/ffffff?text=Threshed+Tobacco+Lamina';" />
+              <span class="absolute top-3 left-3 bg-forest-800 text-white text-[11px] font-bold px-3 py-1 rounded-md">
+                INDUSTRIAL BLENDING LAMINA
+              </span>
+            </div>
+            <div class="p-6 flex-1 flex flex-col justify-between space-y-4">
+              <div>
+                <h3 class="text-lg font-bold text-forest-900">Threshed Raw Tobacco Lamina</h3>
+                <p class="text-xs text-slate-500 mt-1">Origin: Etah &amp; Farrukhabad Cured Stock</p>
+                <p class="text-sm text-slate-600 mt-3 leading-relaxed">
+                  Coarse-threshed tobacco lamina strips separated from midribs, ideal for automated blending lines in cigarette and smokeless tobacco processing factories.
+                </p>
+                <div class="mt-4 bg-slate-50 p-3 rounded-xl text-xs space-y-1.5 border border-slate-100">
+                  <div class="flex justify-between"><span class="text-slate-500">Form:</span><span class="font-semibold text-slate-800">Coarse Threshed Lamina Strips</span></div>
+                  <div class="flex justify-between"><span class="text-slate-500">Target Industry:</span><span class="font-semibold text-forest-800">Cigarette &amp; Wholesale Blenders</span></div>
+                  <div class="flex justify-between"><span class="text-slate-500">Supply Mode:</span><span class="font-semibold text-slate-800">Full Truckload / Container Lot</span></div>
+                </div>
+              </div>
+              <button onclick="prefillEnquiry('Threshed Raw Tobacco Lamina')" class="w-full bg-forest-800 hover:bg-forest-700 text-white text-xs font-bold py-3 rounded-xl transition cursor-pointer">
+                Request B2B Specification &amp; Quote
+              </button>
+            </div>
+          </div>
+
+          <!-- Item 6: assets/tobacco-dust.webp -->
+          <div data-cat="bidi" class="material-card bg-white rounded-2xl border border-slate-200 overflow-hidden shadow-sm hover:shadow-lg transition flex flex-col">
+            <div class="relative h-56 bg-slate-100 overflow-hidden border-b border-slate-100">
+              <img src="assets/tobacco-dust.webp" alt="Fine Tobacco Dust & By-Product Grade" class="w-full h-full object-cover" onerror="this.onerror=null; this.src='https://placehold.co/600x400/164e32/ffffff?text=Fine+Tobacco+Dust';" />
+              <span class="absolute top-3 left-3 bg-slate-800 text-gold-300 text-[11px] font-bold px-3 py-1 rounded-md">
+                BY-PRODUCT &amp; EXTRACTION GRADE
+              </span>
+            </div>
+            <div class="p-6 flex-1 flex flex-col justify-between space-y-4">
+              <div>
+                <h3 class="text-lg font-bold text-forest-900">Fine Tobacco Dust &amp; Stem Powder</h3>
+                <p class="text-xs text-slate-500 mt-1">Processed at: Etah District Material Factory</p>
+                <p class="text-sm text-slate-600 mt-3 leading-relaxed">
+                  Fine-mesh screened tobacco leaf dust recovered during patti grading, supplied to licensed nicotine extraction units, snuff processors, and agricultural organic input manufacturers.
+                </p>
+                <div class="mt-4 bg-slate-50 p-3 rounded-xl text-xs space-y-1.5 border border-slate-100">
+                  <div class="flex justify-between"><span class="text-slate-500">Form:</span><span class="font-semibold text-slate-800">Fine Screened Powder (40–80 Mesh)</span></div>
+                  <div class="flex justify-between"><span class="text-slate-500">Target Industry:</span><span class="font-semibold text-forest-800">Extraction &amp; Industrial Processors</span></div>
+                  <div class="flex justify-between"><span class="text-slate-500">Packaging:</span><span class="font-semibold text-slate-800">50 kg Lined PP Bags</span></div>
+                </div>
+              </div>
+              <button onclick="prefillEnquiry('Fine Tobacco Dust & Stem Powder')" class="w-full bg-forest-800 hover:bg-forest-700 text-white text-xs font-bold py-3 rounded-xl transition cursor-pointer">
+                Request B2B Specification &amp; Quote
+              </button>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- =================================================================== -->
+    <!-- VIEW 4: SUPPLY NETWORK, SOURCING BELTS & ETAH FACTORY               -->
+    <!-- =================================================================== -->
+    <section id="view-network" class="page-view hidden py-12 sm:py-16">
+      <div class="max-w-7xl mx-auto px-4 sm:px-6 space-y-12">
+        <div class="border-b border-slate-200 pb-6">
+          <span class="text-xs font-bold uppercase tracking-widest text-gold-600">Procurement &amp; Distribution Footprint</span>
+          <h1 class="font-corporate text-2xl sm:text-4xl font-bold text-forest-800 mt-1">Uttar Pradesh Sourcing &amp; Pan-India Supply Network</h1>
+          <p class="text-sm text-slate-600 mt-2 max-w-3xl">
+            From farm-gate purchasing in Uttar Pradesh's premier tobacco districts to centralized processing in Etah and compliant B2B logistics across India.
+          </p>
+        </div>
+
+        <!-- 3 Sourcing Regions Cards -->
+        <div class="grid md:grid-cols-3 gap-6">
+          <div class="bg-white rounded-2xl p-6 border-t-4 border-forest-800 shadow-sm border-x border-b border-slate-200">
+            <div class="flex items-center justify-between mb-3">
+              <span class="text-xs font-bold uppercase bg-forest-50 text-forest-800 px-3 py-1 rounded-full">Core Hub &amp; Factory</span>
+              <i class="fa-solid fa-location-dot text-gold-600 text-lg"></i>
+            </div>
+            <h3 class="text-xl font-bold text-forest-900">Etah District, Uttar Pradesh</h3>
+            <p class="text-xs font-semibold text-gold-700 mt-1">Procurement + Primary Processing Factory + Warehouse</p>
+            <p class="text-sm text-slate-600 mt-3 leading-relaxed">
+              Home to our <strong>Etah District Material Factory</strong> and central baled warehouse. Direct farm purchasing from Aliganj, Kasganj border, and Etah tehsil growers with immediate weighing, sorting, and grading.
+            </p>
+          </div>
+
+          <div class="bg-white rounded-2xl p-6 border-t-4 border-gold-500 shadow-sm border-x border-b border-slate-200">
+            <div class="flex items-center justify-between mb-3">
+              <span class="text-xs font-bold uppercase bg-gold-100 text-gold-700 px-3 py-1 rounded-full">Major Leaf Belt</span>
+              <i class="fa-solid fa-wheat-awn text-gold-600 text-lg"></i>
+            </div>
+            <h3 class="text-xl font-bold text-forest-900">Farrukhabad, Uttar Pradesh</h3>
+            <p class="text-xs font-semibold text-gold-700 mt-1">High-Grade Kampila &amp; Chewing Leaf Sourcing</p>
+            <p class="text-sm text-slate-600 mt-3 leading-relaxed">
+              Renowned across India for robust, aromatic leaf varieties. Our field procurement agents source cured lots directly from Farrukhabad mandis and progressive farmers for khaini and bidi patti production.
+            </p>
+          </div>
+
+          <div class="bg-white rounded-2xl p-6 border-t-4 border-forest-700 shadow-sm border-x border-b border-slate-200">
+            <div class="flex items-center justify-between mb-3">
+              <span class="text-xs font-bold uppercase bg-forest-50 text-forest-800 px-3 py-1 rounded-full">Regional Aggregation</span>
+              <i class="fa-solid fa-tractor text-gold-600 text-lg"></i>
+            </div>
+            <h3 class="text-xl font-bold text-forest-900">Awadh Region, Uttar Pradesh</h3>
+            <p class="text-xs font-semibold text-gold-700 mt-1">Bulk Cured Leaf Aggregation Belt</p>
+            <p class="text-sm text-slate-600 mt-3 leading-relaxed">
+              Consistent seasonal procurement across the Awadh belt (Barabanki, Ayodhya, Sitapur &amp; adjoining clusters), ensuring uninterrupted year-round raw material inventory for large manufacturing contracts.
+            </p>
+          </div>
+        </div>
+
+        <!-- Warehouse & Logistics Visual Section -->
+        <div class="bg-white rounded-2xl border border-slate-200 overflow-hidden shadow-sm">
+          <div class="grid lg:grid-cols-12">
+            <div class="lg:col-span-6">
+              <img src="assets/factory-etah-2.webp" alt="Etah District Central Warehouse Stock" class="w-full h-full min-h-[300px] object-cover" onerror="this.onerror=null; this.src='https://placehold.co/800x500/0f3923/ffffff?text=Central+Warehouse+Storage';" />
+            </div>
+            <div class="lg:col-span-6 p-6 sm:p-10 flex flex-col justify-center space-y-5">
+              <span class="text-xs font-bold uppercase tracking-widest text-gold-600">Warehousing &amp; Dispatch Standards</span>
+              <h2 class="font-corporate text-2xl font-bold text-forest-800">Scientific Bulk Storage &amp; B2B Logistics</h2>
+              <p class="text-sm text-slate-600 leading-relaxed">
+                Every bale stored inside our Etah warehouse is tagged with batch origin (Etah, Farrukhabad, or Awadh), harvest season, moisture reading, and grade code for complete batch traceability.
+              </p>
+              <div class="space-y-3 text-xs sm:text-sm text-slate-700">
+                <div class="flex items-center gap-3 bg-slate-50 p-3 rounded-xl">
+                  <i class="fa-solid fa-check-double text-forest-700"></i>
+                  <span><strong>Domestic Wholesale Supply:</strong> Direct dispatch to licensed factories in U.P., Gujarat, Madhya Pradesh, West Bengal, Maharashtra, Karnataka, and Telangana.</span>
+                </div>
+                <div class="flex items-center gap-3 bg-slate-50 p-3 rounded-xl">
+                  <i class="fa-solid fa-ship text-forest-700"></i>
+                  <span><strong>Export Operations:</strong> Authorized under Tobacco Board Exporter Registration (<strong>TB/EXP.TOB. PR/2035/796</strong>) for compliant international consignments.</span>
+                </div>
+                <div class="flex items-center gap-3 bg-slate-50 p-3 rounded-xl">
+                  <i class="fa-solid fa-file-invoice text-forest-700"></i>
+                  <span><strong>100% Tax &amp; Regulatory Documentation:</strong> Every consignment moves with valid GST e-Invoice, e-Way Bill, and Tobacco Board transit documentation.</span>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- =================================================================== -->
+    <!-- VIEW 5: DOCUMENTS, STATUTORY IDENTIFIERS & COTPA 2003 COMPLIANCE    -->
+    <!-- =================================================================== -->
+    <section id="view-documents" class="page-view hidden py-12 sm:py-16">
+      <div class="max-w-7xl mx-auto px-4 sm:px-6 space-y-12">
+        <div class="flex flex-col md:flex-row md:items-end justify-between gap-4 border-b border-slate-200 pb-6">
+          <div>
+            <span class="text-xs font-bold uppercase tracking-widest text-gold-600">Statutory Verification &amp; Legal Governance</span>
+            <h1 class="font-corporate text-2xl sm:text-4xl font-bold text-forest-800 mt-1">Company Documents &amp; Regulatory Compliance</h1>
+            <p class="text-sm text-slate-600 mt-2 max-w-3xl">
+              Verified statutory registration identifiers and licensing details of M/s. GJ Global Agro Trade for B2B counterparty due diligence.
+            </p>
+          </div>
+          <button onclick="openDossierModal()" class="bg-forest-800 hover:bg-forest-700 text-white text-xs sm:text-sm font-bold px-5 py-3 rounded-xl shadow-sm transition flex items-center gap-2 self-start cursor-pointer">
+            <i class="fa-solid fa-file-pdf text-gold-400"></i>
+            <span>Download / Print Corporate Profile</span>
+          </button>
+        </div>
+
+        <!-- Statutory Identifiers Cards -->
+        <div class="grid sm:grid-cols-2 lg:grid-cols-4 gap-5">
+          <div class="bg-white rounded-2xl p-5 border border-slate-200 shadow-sm">
+            <span class="text-[11px] font-bold uppercase tracking-wider text-slate-400">Income Tax PAN</span>
+            <p class="font-mono text-xl font-extrabold text-forest-900 mt-1">IYMPK1290Q</p>
+            <span class="inline-flex items-center gap-1 text-xs text-emerald-700 font-semibold mt-2">
+              <i class="fa-solid fa-circle-check"></i> Verified Active PAN
+            </span>
+          </div>
+
+          <div class="bg-white rounded-2xl p-5 border border-slate-200 shadow-sm">
+            <span class="text-[11px] font-bold uppercase tracking-wider text-slate-400">GSTIN Registration</span>
+            <p class="font-mono text-base font-extrabold text-forest-900 mt-1 dyn-gstin">09IYMPK1290Q1Z5</p>
+            <span class="inline-flex items-center gap-1 text-xs text-emerald-700 font-semibold mt-2">
+              <i class="fa-solid fa-circle-check"></i> Uttar Pradesh GST Active
+            </span>
+          </div>
+
+          <div class="bg-white rounded-2xl p-5 border border-slate-200 shadow-sm">
+            <span class="text-[11px] font-bold uppercase tracking-wider text-slate-400">Tobacco Board Reg. No.</span>
+            <p class="font-mono text-base font-extrabold text-forest-900 mt-1">TB/EXP.TOB. PR/2035/796</p>
+            <span class="inline-flex items-center gap-1 text-xs text-emerald-700 font-semibold mt-2">
+              <i class="fa-solid fa-circle-check"></i> Form-14 Registered
+            </span>
+          </div>
+
+          <div class="bg-white rounded-2xl p-5 border border-slate-200 shadow-sm">
+            <span class="text-[11px] font-bold uppercase tracking-wider text-slate-400">CIN / Registration Ref.</span>
+            <p class="font-mono text-base font-extrabold text-forest-900 mt-1 dyn-cin">UDYAM-UP-23-0048291</p>
+            <span class="inline-flex items-center gap-1 text-xs text-forest-700 font-semibold mt-2">
+              <i class="fa-solid fa-building-shield"></i> Registered Trade Entity
+            </span>
+          </div>
+        </div>
+
+        <!-- Tobacco Board Certificate Details Table (Details Only Policy - No Raw Scanned Image Displayed) -->
+        <div class="bg-white rounded-2xl border-2 border-gold-500/40 overflow-hidden shadow-sm">
+          <div class="bg-forest-800 px-6 py-4 flex flex-col sm:flex-row sm:items-center justify-between gap-2">
+            <div>
+              <h2 class="font-corporate text-lg font-bold text-white">Tobacco Board Registration Record (Official Details)</h2>
+              <p class="text-xs text-gold-300">Ministry of Commerce &amp; Industry, Department of Commerce, Government of India — Form 14</p>
+            </div>
+            <span class="bg-gold-500 text-forest-900 text-xs font-extrabold px-3 py-1 rounded-lg self-start sm:self-center">
+              VALID: 01/01/2024 TO 20/09/2031
+            </span>
+          </div>
+          <div class="p-6">
+            <div class="grid md:grid-cols-2 gap-x-8 gap-y-4 text-sm">
+              <div class="flex justify-between py-2.5 border-b border-slate-100">
+                <span class="text-slate-500">Registered Entity Name</span>
+                <span class="font-bold text-forest-900">M/s. GJ Global Agro Trade</span>
+              </div>
+              <div class="flex justify-between py-2.5 border-b border-slate-100">
+                <span class="text-slate-500">Registration Number</span>
+                <span class="font-mono font-bold text-forest-900">TB/EXP.TOB. PR/2035/796</span>
+              </div>
+              <div class="flex justify-between py-2.5 border-b border-slate-100">
+                <span class="text-slate-500">Founder / Authorized Signatory</span>
+                <span class="font-bold text-slate-800">Jugal Kishor</span>
+              </div>
+              <div class="flex justify-between py-2.5 border-b border-slate-100">
+                <span class="text-slate-500">Statutory Act &amp; Rules</span>
+                <span class="font-semibold text-slate-800">Tobacco Board Act, 1975 (Sec. 12 / 11A)</span>
+              </div>
+              <div class="flex justify-between py-2.5 border-b border-slate-100">
+                <span class="text-slate-500">Registered Category</span>
+                <span class="font-semibold text-slate-800">Exporter / Processor / Dealer in Tobacco</span>
+              </div>
+              <div class="flex justify-between py-2.5 border-b border-slate-100">
+                <span class="text-slate-500">State / Jurisdiction</span>
+                <span class="font-semibold text-slate-800">Uttar Pradesh, India</span>
+              </div>
+              <div class="flex justify-between py-2.5 border-b border-slate-100">
+                <span class="text-slate-500">Validity Period</span>
+                <span class="font-bold text-emerald-700">01/01/2024 to 20/09/2031</span>
+              </div>
+              <div class="flex justify-between py-2.5 border-b border-slate-100">
+                <span class="text-slate-500">Quality System Reference</span>
+                <span class="font-semibold text-slate-800">ISO 9001 Quality Management</span>
+              </div>
+            </div>
+            <p class="text-[11px] text-slate-500 mt-4 bg-slate-50 p-3 rounded-lg border border-slate-200">
+              <i class="fa-solid fa-shield-halved text-forest-700 mr-1"></i>
+              <strong>Document Security Policy:</strong> In accordance with corporate compliance guidelines, only verified registration metadata is published publicly. Original statutory certificates are presented directly to verified B2B institutional buyers and regulatory authorities upon KYC clearance.
+            </p>
+          </div>
+        </div>
+
+        <!-- COTPA 2003, Privacy Policy & Terms Accordion/Tabs -->
+        <div class="grid lg:grid-cols-3 gap-6">
+          <!-- COTPA 2003 Charter -->
+          <div class="bg-white rounded-2xl p-6 border border-slate-200 shadow-sm space-y-3">
+            <div class="w-10 h-10 rounded-xl bg-red-50 text-red-700 flex items-center justify-center">
+              <i class="fa-solid fa-gavel"></i>
+            </div>
+            <h3 class="font-bold text-lg text-forest-900">COTPA 2003 &amp; NTCP Compliance</h3>
+            <ul class="text-xs text-slate-600 space-y-2 leading-relaxed list-disc pl-4">
+              <li><strong>Section 5 Compliance:</strong> Zero direct or indirect advertisement, brand promotion, or consumer inducement on this portal.</li>
+              <li><strong>Section 6(a) Compliance:</strong> Strictly no sale or supply to any individual below 18 years of age.</li>
+              <li><strong>Section 6(b) Compliance:</strong> Strict adherence to the 100-yard prohibition radius around all educational institutions.</li>
+              <li><strong>B2B Counterparty Verification:</strong> Supply is restricted exclusively to entities holding valid GSTIN and applicable state/central trade licenses.</li>
+            </ul>
+          </div>
+
+          <!-- Privacy & Data Protection -->
+          <div class="bg-white rounded-2xl p-6 border border-slate-200 shadow-sm space-y-3">
+            <div class="w-10 h-10 rounded-xl bg-forest-50 text-forest-800 flex items-center justify-center">
+              <i class="fa-solid fa-user-shield"></i>
+            </div>
+            <h3 class="font-bold text-lg text-forest-900">Privacy &amp; KYC Data Policy</h3>
+            <p class="text-xs text-slate-600 leading-relaxed">
+              Business details, GSTIN, PAN, and license copies uploaded by prospective dealers, wholesalers, and suppliers are collected solely for statutory B2B KYC verification, contract execution, and tax invoicing under Indian law.
+            </p>
+            <p class="text-xs text-slate-600 leading-relaxed">
+              GJ Global Agro Trade does not sell, rent, or monetize counterparty commercial data to third-party marketing agencies. Records are retained strictly for statutory audit compliance.
+            </p>
+          </div>
