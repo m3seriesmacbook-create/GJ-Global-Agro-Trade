@@ -1,3 +1,3 @@
 User-agent: *
 Allow: /
-Sitemap: https://m3seriesmacbook-create.github.io/GJ-Global-Agro-Trade/sitemap.xml
+Sitemap: https://gj-global-agro-trade.gjglobalagrotrade.workers.dev/sitemap.xml
